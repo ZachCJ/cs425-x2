@@ -12,9 +12,12 @@ Keep a detailed markdown log for every session in `sessions/session-<N>.md`, whe
 2. **Required Contents**:
    Each `sessions/session-<N>.md` file should capture a detailed log including:
    - **Header / Metadata**: Session number and date/time.
-   - **Prompts & Goals**: The user prompts and overall objectives for the session.
+   - **Prompts & Goals**: The user prompts, overall objectives, and the files changed (with line-by-line changes / unified diffs) for each prompt.
    - **Key Decisions & Reasoning**: Design choices, clarifications, trade-offs, and rationale.
-   - **Changes Made**: Files created, modified, or deleted, with summaries of what changed.
+   - **Changes Made**: Detailed file-change tracking including:
+     - Per-file breakdown of every file created, modified, or deleted, with `+/-` line stats and the exact symbols, functions, or sections changed.
+     - Line-by-line changes (unified `diff` hunks showing `+`/`-` lines and line numbers) for each project file modified/created/deleted by the session's prompts (excluding recursive self-diffs of the current `session-<N>.md` file).
+     - Chronological edit history capturing each significant modification (initial edits, bug fixes, and follow-up updates) as it happens.
    - **Commands & Verification**: Relevant commands, builds, or tests run and their observed results.
    - **Open Items / Next Steps**: Any remaining tasks or follow-ups.
 
