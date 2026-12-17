@@ -556,7 +556,7 @@ static struct check_result check_links(X509 *const *certs, int count)
     }
 
     snprintf(res.reason, sizeof(res.reason),
-             "all %d chain link%s verified", count - 1, count - 1 == 1 ? "" : "s");
+             "all %d chain link%s verified", count , count == 1 ? "" : "s");
     return res;
 }
 
