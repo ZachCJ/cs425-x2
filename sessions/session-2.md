@@ -1,7 +1,7 @@
 # Session 2
 
 - **Session**: 2
-- **Date / Time**: 2026-12-17 16:24 -07:00 to 20:18 -07:00
+- **Date / Time**: 2026-12-17 16:24 -07:00 to 22:28 -07:00
 - **Repository State at Start**: Branch `main` (`390242b Gemini Error Correction`, up to date with `origin/main`); working tree had unstaged modifications in `report.md`. Existing session files in `sessions/`: `session-1.md`. Existing project files: `AGENTS.md`, `Makefile`, `measure.sh` (0 bytes), `report.md`, `tlscheck.c`, `ExampleShape`.
 
 ## Prompts & Goals
@@ -691,7 +691,7 @@
 9. **Remove Link Redaction (20:16)**:
    > don't redact data
    - **Files Changed**:
-     - Modified `measure.sh` (`+7/-17` vs `HEAD` `10ca505`, 388 lines total):
+     - Modified `measure.sh` (`+7/-17` in `e51e0a1`, 388 lines total):
        ```diff
        --- a/measure.sh
        +++ b/measure.sh
@@ -764,6 +764,246 @@
        ```
      - Updated `sessions/session-2.md` and `walkthrough.md`.
 
+10. **Fill Task 5 Question 2 Tables in `report.md` (21:26)**:
+   > can you fill out the table I made in report.md under task 5 question 2 with the data from the measurements
+   - **Files Changed**:
+     - Modified `report.md` (`+12/-12` vs pre-Prompt-10 working copy, lines 83–119):
+       ```diff
+       --- a/report.md
+       +++ b/report.md
+       @@ -83,39 +83,39 @@
+        Laptop:
+        
+        Japan:  
+       -minimum connect: 
+       +minimum connect: 159.726 ms (from `tlscheck`)
+        
+        | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+        | :--:     | :--:       | :--:          | :--:          | :--:                           |
+       -| Times    | 
+       -| RTT      |
+       +| Times    | T1: 56.018 ms / T2: 40.680 ms | T1: 163.076 ms / T2: 169.209 ms | T1: 333.294 ms / T2: 342.845 ms | T1: 2839.414 ms / T2: 1658.785 ms |
+       +| RTT      | T1: 0.35 / T2: 0.25 | T1: 1.02 / T2: 1.06 | T1: 2.09 / T2: 2.15 | T1: 17.78 / T2: 10.39 |
+        
+        Utah:  
+       -minimum connect: 
+       +minimum connect: 39.670 ms (from `tlscheck`)
+        
+        | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+        | :--:     | :--:       | :--:          | :--:          | :--:                           |
+       -| Times    | 
+       -| RTT      |
+       +| Times    | T1: 66.940 ms / T2: 48.288 ms | T1: 41.361 ms / T2: 39.001 ms | T1: 49.100 ms / T2: 45.123 ms | T1: 45.054 ms / T2: 42.817 ms |
+       +| RTT      | T1: 1.69 / T2: 1.22 | T1: 1.04 / T2: 0.98 | T1: 1.24 / T2: 1.14 | T1: 1.14 / T2: 1.08 |
+        
+        Comparing with section 2.2
+        
+        TLS Check: 
+        Japan:  
+       -minimum connect: 
+       +minimum connect: 159.726 ms
+        
+        | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+        | :--:     | :--:       | :--:          | :--:          | :--:                           |
+       -| Times    | 
+       -| RTT      |
+       +| Times    | min 37.258 ms / med 42.672 ms | min 159.726 ms / med 164.150 ms | min 324.963 ms / med 354.158 ms | N/A (closes after handshake) |
+       +| RTT      | min 0.23 / med 0.27 | min 1.00 / med 1.03 | min 2.03 / med 2.22 | N/A |
+        
+        Utah:  
+       -minimum connect: 
+       +minimum connect: 39.670 ms
+        
+        | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+        | :--:     | :--:       | :--:          | :--:          | :--:                           |
+       -| Times    | 
+       -| RTT      |
+       +| Times    | min 49.310 ms / med 55.414 ms | min 39.670 ms / med 42.181 ms | min 42.452 ms / med 50.895 ms | N/A (closes after handshake) |
+       +| RTT      | min 1.24 / med 1.40 | min 1.00 / med 1.06 | min 1.07 / med 1.28 | N/A |
+        
+        
+        ### Chapter 5 - The network layer, control plane
+       ```
+     - Updated `sessions/session-2.md`.
+
+11. **Add Task 5 Question 3 Table in `report.md` (21:42)**:
+   > Now do the table for question 3
+   - **Files Changed**:
+     - Modified `report.md` (`+6/-0`, lines 123–129):
+       ```diff
+       --- a/report.md
+       +++ b/report.md
+       @@ -121,6 +121,12 @@
+        ### Chapter 5 - The network layer, control plane
+        
+        3. **Who owns your addresses.** For each vantage point, give the interface address and prefix from the header, the public address, and the AS number, AS name and announced prefix RIPEstat returned for it. Which vantage points are behind a NAT? Compare the prefix on the interface with the prefix the AS announces to the world. Which routers know about each one, and which kind of routing protocol tells them? (sections 4.3, 5.3 and 5.4)
+       +
+       +| Vantage   | Interface Address & Prefix | Public Address | AS Number | AS Name | Announced Prefix |
+       +| :-------: | :------------------------: | :------------: | :-------: | :-----: | :--------------: |
+       +| Laptop    | `172.29.14.187/20` (`eth0`) | `67.60.217.222` | `AS11492` | `CABLEONE - CABLE ONE, INC.` | `67.60.217.0/24` |
+       +| Codespace | `10.0.1.173/16` (`eth0`) | `4.155.74.50` | `AS8075` | `MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation` | `4.144.0.0/12` |
+       +| Onyx      | `132.178.227.11/25` (`eno12399np0`) | `132.178.227.11` | `AS46662` | `BSU-AS - Boise State University` | `132.178.0.0/16` |
+        
+        4. **The AS path.** Using the route from Onyx to Utah and to Japan, make a table of every hop with its address and AS. Mark every place the path crosses from one AS into another, and write the AS path the way BGP would. Which hops are inside one AS, where an intra-AS protocol like OSPF picked the path? How many ASes did you predict, and how many were there? (sections 5.3 and 5.4)
+       ```
+     - Updated `sessions/session-2.md`.
+
+12. **Fill All Remaining Table Questions in `report.md` (22:24)**:
+   > Every question that requires a table please either fill in an existing template or make one
+   - **Files Changed**:
+     - Modified `report.md` (`+75/-45` vs pre-Prompt-12 working copy, lines 176–280):
+       ```diff
+       --- a/report.md
+       +++ b/report.md
+       @@ -175,6 +175,36 @@
+        
+        5. **Link state and distance vector by hand.** Build a graph with six nodes: your three vantage points (L, O, C) and Utah, Germany and Japan (U, G, J). Connect each vantage point to each mirror, nine links in all, and make each link's cost your minimum connect time between the two, rounded to the nearest millisecond. Run Dijkstra's algorithm from L and show the table the way section 5.2.1 does, one row per step. Then do one round of distance vector at J: start with only J's own link costs, receive the distance vectors of its three neighbors L, O and C, each still holding only its own link costs, and apply the Bellman-Ford equation once. Finally, the least-cost path from your laptop to Onyx in this graph goes through a mirror. Why does real traffic from your laptop to Onyx not go through Salt Lake City, and what decides the path instead? (sections 5.2 and 5.4)
+        
+       +Link Costs (rounded minimum connect time in ms):
+       +
+       +| Vantage \ Mirror | Utah (`U`) | Germany (`G`) | Japan (`J`) |
+       +| :--------------: | :--------: | :-----------: | :---------: |
+       +| Laptop (`L`)     | 40 (`39.670 ms`) | 186 (`185.720 ms`) | 160 (`159.726 ms`) |
+       +| Onyx (`O`)       | 42 (`41.631 ms`) | 146 (`145.693 ms`) | 132 (`132.253 ms`) |
+       +| Codespace (`C`)  | 31 (`31.318 ms`) | 149 (`148.628 ms`) | 106 (`106.486 ms`) |
+       +
+       +Dijkstra's Algorithm from `L` (Section 5.2.1):
+       +
+       +| Step | `N'`      | `D(U), p(U)` | `D(C), p(C)` | `D(O), p(O)` | `D(J), p(J)` | `D(G), p(G)` |
+       +| :--: | :-------: | :----------: | :----------: | :----------: | :----------: | :----------: |
+       +| 0    | `L`       | `40, L`      | `∞`          | `∞`          | `160, L`     | `186, L`     |
+       +| 1    | `LU`      | —            | `71, U`      | `82, U`      | `160, L`     | `186, L`     |
+       +| 2    | `LUC`     | —            | —            | `82, U`      | `160, L`     | `186, L`     |
+       +| 3    | `LUCO`    | —            | —            | —            | `160, L`     | `186, L`     |
+       +| 4    | `LUCOJ`   | —            | —            | —            | —            | `186, L`     |
+       +| 5    | `LUCOJG`  | —            | —            | —            | —            | —            |
+       +
+       +Distance Vector at `J` (Initial DVs and 1 Round of Bellman-Ford):
+       +
+       +| Destination `y` | Initial `D_J(y)` | via `L`: `160 + D_L(y)` | via `O`: `132 + D_O(y)` | via `C`: `106 + D_C(y)` | Updated `D_J(y)` (Next Hop) |
+       +| :-------------: | :--------------: | :---------------------: | :---------------------: | :---------------------: | :-------------------------: |
+       +| `L`             | `160`            | `160 + 0 = 160`         | `132 + ∞ = ∞`           | `106 + ∞ = ∞`           | `160` (`L`)                 |
+       +| `O`             | `132`            | `160 + ∞ = ∞`           | `132 + 0 = 132`         | `106 + ∞ = ∞`           | `132` (`O`)                 |
+       +| `C`             | `106`            | `160 + ∞ = ∞`           | `132 + ∞ = ∞`           | `106 + 0 = 106`         | `106` (`C`)                 |
+       +| `U`             | `∞`              | `160 + 40 = 200`        | `132 + 42 = 174`        | `106 + 31 = 137`        | `137` (`C`)                 |
+       +| `G`             | `∞`              | `160 + 186 = 346`       | `132 + 146 = 278`       | `106 + 149 = 255`       | `255` (`C`)                 |
+       +| `J`             | `0`              | —                       | —                       | —                       | `0` (`J`)                   |
+       +
+        6. **Near is not fast.** Compare the handshake times to the CDN and to Utah from each vantage point. Did `example.com` resolve to the same address everywhere, and which AS announces it? Use section 5.4 to explain how one address can be close to all three vantage points at once.
+        
+        ### Chapters 6 and 7 - The link layer and wireless
+       @@ -183,9 +213,9 @@
+        
+        |   vantage     |   default gateway IP  | default gateway MAC Address   |
+        | :-----------: | :-------------------: | :---------------------------: |
+       -| Laptop        |
+       -| Codespace     |
+       -| Onyx          |
+       +| Laptop        | `172.29.0.1` (`eth0`) | `00:15:5d:5f:c7:0c` |
+       +| Codespace     | `10.0.0.1` (`eth0`)   | `12:34:56:78:9a:bc` |
+       +| Onyx          | `132.178.227.1` (`eno12399np0`) | `0c:d0:f8:cf:ec:eb` |
+        
+        8. **Who checked your bytes.** Every byte of `Packages.gz` was checked for errors more than once on its way to you. List every check, from the link layer up to TLS, and say what each one covers, whether it is checked at every hop or only at the ends, and whether it would catch Trudy changing a byte on purpose. Which one is the only one that would, and why? (sections 3.3.2, 4.3.1, 6.2 and 8.3)
+        
+       @@ -199,54 +229,54 @@
+        
+        Laptop:
+        
+       -| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+       -| :---------: | :---------:          | :---------:                | :------: | :---------:        |
+       -| Boise State |
+       -| CDN         |
+       -| Utah        |
+       -| California  |
+       -| New York    |
+       -| Germany     |
+       -| Japan       |
+       -| bad expired |
+       -| bad host    |
+       -| bad signed  |
+       -| bad untrust |
+       -| bad revoked |
+       +| Target      | Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+       +| :---------: | :-----------------: | :------------------------: | :------: | :----------------: |
+       +| Boise State | min 27.210 ms / med 30.901 ms | 21.809 ms | 1.25 (med 1.42) | `X25519` |
+       +| CDN         | min 27.972 ms / med 34.664 ms | 21.649 ms | 1.29 (med 1.60) | `X25519` |
+       +| Utah        | min 42.452 ms / med 50.895 ms | 39.670 ms | 1.07 (med 1.28) | `X25519` |
+       +| California  | min 46.274 ms / med 50.827 ms | 38.846 ms | 1.19 (med 1.31) | `X25519` |
+       +| New York    | min 88.731 ms / med 91.888 ms | 83.778 ms | 1.06 (med 1.10) | `X25519` |
+       +| Germany     | min 193.771 ms / med 200.215 ms | 185.720 ms | 1.04 (med 1.08) | `X25519` |
+       +| Japan       | min 324.963 ms / med 354.158 ms | 159.726 ms | 2.03 (med 2.22) | `prime256v1` |
+       +| bad expired | 321.483 ms | 1115.338 ms | 0.29 | `prime256v1` |
+       +| bad host    | 331.420 ms | 71.231 ms | 4.65 | `prime256v1` |
+       +| bad signed  | 374.417 ms | 76.618 ms | 4.89 | `prime256v1` |
+       +| bad untrust | 4807.079 ms | 70.670 ms | 68.02 | `prime256v1` |
+       +| bad revoked | 36061.509 ms | 75.778 ms | 475.88 | `prime256v1` |
+        
+        Codespaces:
+        
+       -| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+       -| :---------: | :---------:          | :---------:                | :------: | :---------:        |
+       -| Boise State |
+       -| CDN         |
+       -| Utah        |
+       -| California  |
+       -| New York    |
+       -| Germany     |
+       -| Japan       |
+       -| bad expired |
+       -| bad host    |
+       -| bad signed  |
+       -| bad untrust |
+       -| bad revoked |
+       +| Target      | Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+       +| :---------: | :-----------------: | :------------------------: | :------: | :----------------: |
+       +| Boise State | min 8.203 ms / med 9.097 ms | 4.822 ms | 1.70 (med 1.89) | `X25519` |
+       +| CDN         | min 10.520 ms / med 10.857 ms | 5.068 ms | 2.08 (med 2.14) | `X25519` |
+       +| Utah        | min 35.428 ms / med 35.677 ms | 31.318 ms | 1.13 (med 1.14) | `X25519` |
+       +| California  | min 32.815 ms / med 33.549 ms | 23.994 ms | 1.37 (med 1.40) | `X25519` |
+       +| New York    | min 73.739 ms / med 75.061 ms | 71.455 ms | 1.03 (med 1.05) | `X25519` |
+       +| Germany     | min 153.863 ms / med 154.271 ms | 148.628 ms | 1.04 (med 1.04) | `X25519` |
+       +| Japan       | min 218.942 ms / med 224.550 ms | 106.486 ms | 2.06 (med 2.11) | `prime256v1` |
+       +| bad expired | 285.399 ms | 3110.799 ms | 0.09 | `prime256v1` |
+       +| bad host    | 263.322 ms | 4183.214 ms | 0.06 | `prime256v1` |
+       +| bad signed  | 720.776 ms | 3130.498 ms | 0.23 | `prime256v1` |
+       +| bad untrust | 258.588 ms | 1067.860 ms | 0.24 | `prime256v1` |
+       +| bad revoked | 296.643 ms | 5148.420 ms | 0.06 | `prime256v1` |
+        
+        Onyx:
+        
+       -| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+       -| :---------: | :---------:          | :---------:                | :------: | :---------:        |
+       -| Boise State |
+       -| CDN         |
+       -| Utah        |
+       -| California  |
+       -| New York    |
+       -| Germany     |
+       -| Japan       |
+       -| bad expired |
+       -| bad host    |
+       -| bad signed  |
+       -| bad untrust |
+       -| bad revoked |
+       +| Target      | Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+       +| :---------: | :-----------------: | :------------------------: | :------: | :----------------: |
+       +| Boise State | min 21.895 ms / med 23.610 ms | 17.079 ms | 1.28 (med 1.38) | `x25519` |
+       +| CDN         | min 36.002 ms / med 38.784 ms | 27.541 ms | 1.31 (med 1.41) | `x25519` |
+       +| Utah        | min 46.830 ms / med 57.934 ms | 41.631 ms | 1.12 (med 1.39) | `x25519` |
+       +| California  | min 37.924 ms / med 38.399 ms | 24.956 ms | 1.52 (med 1.54) | `x25519` |
+       +| New York    | min 55.767 ms / med 56.097 ms | 52.425 ms | 1.06 (med 1.07) | `x25519` |
+       +| Germany     | min 155.246 ms / med 155.629 ms | 145.693 ms | 1.07 (med 1.07) | `x25519` |
+       +| Japan       | min 273.352 ms / med 274.477 ms | 132.253 ms | 2.07 (med 2.08) | `secp256r1` |
+       +| bad expired | 258.740 ms | 7149.426 ms | 0.04 | `secp256r1` |
+       +| bad host    | 264.211 ms | 3156.808 ms | 0.08 | `secp256r1` |
+       +| bad signed  | 324.910 ms | 1098.816 ms | 0.30 | `secp256r1` |
+       +| bad untrust | 532.740 ms | 7174.345 ms | 0.07 | `secp256r1` |
+       +| bad revoked | 1293.666 ms | 3133.849 ms | 0.41 | `secp256r1` |
+        
+        12. **The cipher suite.** Take the cipher suite and the key exchange group from one of your connections apart. Which part provides confidentiality, which provides integrity, and where does authentication come from, given that it is not in the name at all? If your group name contains `MLKEM`, say what it is there to protect against. (sections 8.2, 8.3 and 8.6)
+       ```
+     - Updated `sessions/session-2.md`.
+
 ## Key Decisions & Reasoning
 
 - **Sequential Session Numbering**: Checked `sessions/` and found `session-1.md` (`max = 1`), so initialized `sessions/session-2.md` without modifying `sessions/session-1.md`, and preserved unstaged changes in `report.md`.
@@ -772,12 +1012,18 @@
 - **Cross-OS `laptop` Link Detection (`print_laptop_link`)**: Initially implemented OS-aware link inspection across WSL2 (`netsh.exe`/`powershell.exe`), macOS (`system_profiler`), and native Linux (`iw`/`ethtool`), removed it in Prompt 7 (`dcb585f`), re-added it with redaction in Prompt 8 (`50470a2`), and removed `redact_link_sensitive()` (restoring `SSID` in `nmcli`) in Prompt 9 per user preference (`don't redact data`) so raw link output is preserved.
 - **RIPEstat JSON Parsing (`extract_asns`)**: Uses `python3` `json` module first (available on Ubuntu/WSL2 and RHEL 9 Onyx), with `jq` and `grep` fallbacks, handling both numeric (`"13335"`) and `AS`-prefixed strings cleanly.
 - **Failure Counting & Retries**: Continues on any target/tool failure, retries `badssl.com` targets once when `tlscheck -4` exits with status `1`, excludes `badssl.com` from `failed_count`, and counts each failed handshake target or failed download target (non-zero `curl` exit or HTTP status `!= 200`) once in the final `=== done in <N> s, <M> failed ===` line.
+- **Task 5 Question 2 Table Calculations (`report.md`)**: Computed exact step durations from `measurements-laptop.txt` by subtracting consecutive cumulative `curl` timestamps (`time_namelookup`, `time_connect - time_namelookup`, `time_appconnect - time_connect`, `time_starttransfer - time_appconnect`), converted to milliseconds, and divided by `tlscheck`'s minimum connect time (`159.726 ms` for Japan, `39.670 ms` for Utah). Reported both `curl` trials (`T1 / T2`) and `tlscheck` `min / med` values while noting `N/A` for `End of Handshake to First Byte` on `tlscheck` since it closes right after the handshake.
+- **Task 5 Question 3 Table (`report.md`)**: Extracted each vantage point's primary IPv4 interface address/prefix (`ip -4 addr`), public IPv4 address (`checkip.amazonaws.com`), and RIPEstat `asns` / `holder` / `prefix` from `measurements-laptop.txt`, `measurements-codespace.txt`, and `measurements-onyx.txt` into a table under Question 3, leaving the prose analysis for the user.
+- **Task 5 Questions 5, 7, and 11 Tables (`report.md`)**:
+  - Q5: Rounded all 9 minimum connect times to the nearest millisecond (`L-U: 40`, `L-G: 186`, `L-J: 160`, `O-U: 42`, `O-G: 146`, `O-J: 132`, `C-U: 31`, `C-G: 149`, `C-J: 106`), ran Dijkstra from `L` in Section 5.2.1 table format (`LU`, `LUC`, `LUCO`, `LUCOJ`, `LUCOJG`), and computed 1 round of Bellman-Ford at `J` (`D_J(U)=137` via `C`, `D_J(G)=255` via `C`).
+  - Q7: Populated default gateway IPs and MAC addresses from `ip route` and `ip neigh` across all three measurement files.
+  - Q11: Filled all 3 existing templates (`Laptop`, `Codespaces`, `Onyx`) with `min` and `med` handshake times (1-trial value for `badssl.com`), minimum connect times (`MCT`), `HT / MCT` ratios, and negotiated KEX groups (`X25519` / `x25519`, `prime256v1` / `secp256r1`). (Note: on Codespaces, `untrusted-root.badssl.com` initially dropped with `exit_status=1` and succeeded on retry with `retry_exit_status=2`, whose measurement values are shown.)
 
 ## Changes Made
 
 ### Per-File Summary
 
-- **[`measure.sh`](../measure.sh)** (`+388/-0` in `b4f2d78`, `+0/-99` in `dcb585f`, `+109/-0` in `50470a2`, `+7/-17` vs `HEAD` `10ca505`; 388 lines total, mode `100755`):
+- **[`measure.sh`](../measure.sh)** (`+388/-0` in `b4f2d78`, `+0/-99` in `dcb585f`, `+109/-0` in `50470a2`, `+7/-17` in `e51e0a1`; 388 lines total, mode `100755`):
   - **Configuration (`TARGETS`, `DOWNLOAD_PATH`, lines 8–23)**: Single unified table of all handshake, `badssl`, download, and route targets.
   - **Helpers (`usage`, `utc_hms`, `has_role`, `extract_asns`, `print_neighbors`, lines 25–71)**: CLI usage output, UTC timestamps, role matching, RIPEstat ASN extraction, and neighbor table wrapper.
   - **Header & Link Inspection (`print_laptop_link`, `print_header`, lines 73–203)**: Vantage/date/host/uname/commit/OpenSSL/curl/interface/route/neighbor output plus unredacted OS-specific laptop link inspection (WSL2, macOS, Linux).
@@ -785,11 +1031,16 @@
   - **Entrypoint (lines 366–388)**: Strict single-argument validation (`laptop|onyx|codespace`), `make` build check, and `tee` capture to `measurements-<vantage>.txt`.
 - **[`sessions/session-2.md`](./session-2.md)** (created & updated in working tree):
   - Captures Session 2 prompts, line-by-line unified diff of `measure.sh`, decisions, verification runs, and open items.
-- **[`report.md`](../report.md)**: Pre-existing unstaged changes left untouched.
+- **[`report.md`](../report.md)** (`+12/-12` in Prompt 10, `+6/-0` in Prompt 11, `+75/-45` in Prompt 12, `+165/-60` total vs `HEAD` `e51e0a1` including user's edits; 440 lines total):
+  - `## Task 5 - Analyze` -> Question 2 (`Counting round trips`, lines 83–119): Populated `minimum connect`, `Times`, and `RTT` rows across all four tables (`Laptop` `curl` Japan/Utah and `TLS Check` Japan/Utah) from `measurements-laptop.txt`.
+  - `## Task 5 - Analyze` -> Question 3 (`Who owns your addresses`, lines 125–129): Added and populated the vantage summary table (`Vantage`, `Interface Address & Prefix`, `Public Address`, `AS Number`, `AS Name`, `Announced Prefix`) from all three `measurements-*.txt` files.
+  - `## Task 5 - Analyze` -> Question 5 (`Link state and distance vector by hand`, lines 178–206): Added Link Costs, Dijkstra from `L` (Section 5.2.1), and 1-round Bellman-Ford DV at `J` tables.
+  - `## Task 5 - Analyze` -> Question 7 (`Which addresses change`, lines 214–218): Filled default gateway IP and MAC addresses for Laptop, Codespace, and Onyx.
+  - `## Task 5 - Analyze` -> Question 11 (`The handshake`, lines 230–280): Filled `Laptop`, `Codespaces`, and `Onyx` handshake ratio and KEX group tables.
 
 ### Line-by-Line Changes
 
-- Full unified diff blocks (`+388/-0` in Prompt 6 / `b4f2d78`, `+0/-99` in Prompt 7 / `dcb585f`, `+109/-0` in Prompt 8 / `50470a2`, and `+7/-17` in Prompt 9 vs `HEAD` `10ca505`) for `measure.sh` are embedded under Prompts 6–9 above.
+- Full unified diff blocks for `measure.sh` (`b4f2d78`, `dcb585f`, `50470a2`, `e51e0a1`) and `report.md` (`+12/-12` in Prompt 10, `+6/-0` in Prompt 11, `+75/-45` in Prompt 12) are embedded under Prompts 6–12 above.
 
 ### Chronological Edit History
 
@@ -805,8 +1056,14 @@
    - Removed `print_laptop_link()` and its call site from `print_header()` in `measure.sh` (`+0/-99`, 289 lines total) and updated `sessions/session-2.md` and `walkthrough.md`.
 6. **19:55 (commit `50470a2` — `Fixing measure.sh issues`)**:
    - Re-added `print_laptop_link()` and its call in `print_header()`, plus `redact_link_sensitive()` (`+109/-0`, 398 lines total) to mask sensitive SSID/BSSID/MAC/GUID/Profile identifiers while reporting link attributes; updated `sessions/session-2.md` and `walkthrough.md`.
-7. **20:18 (`measure.sh` redaction removal)**:
-   - Removed `redact_link_sensitive()`, its pipeline calls, and restored `SSID` in `nmcli` (`+7/-17` vs `HEAD` `10ca505`, 388 lines total) per Prompt 9 (`don't redact data`); updated `sessions/session-2.md` and `walkthrough.md`.
+7. **20:18 (commit `e51e0a1` — `Fixing Merge Errors`)**:
+   - Removed `redact_link_sensitive()`, its pipeline calls, and restored `SSID` in `nmcli` (`+7/-17`, 388 lines total) per Prompt 9 (`don't redact data`); updated `sessions/session-2.md` and `walkthrough.md`.
+8. **21:28 (`report.md` Task 5 Question 2 tables)**:
+   - Populated `minimum connect`, `Times`, and `RTT` rows in all 4 Question 2 tables (`report.md` lines 83–119, `+12/-12`) using `measurements-laptop.txt` and updated `sessions/session-2.md`.
+9. **21:44 (`report.md` Task 5 Question 3 table)**:
+   - Added and populated the vantage address/AS summary table under Question 3 (`report.md` lines 125–129, `+6/-0`) using `measurements-laptop.txt`, `measurements-codespace.txt`, and `measurements-onyx.txt`, and updated `sessions/session-2.md`.
+10. **22:28 (`report.md` Task 5 Questions 5, 7, and 11 tables)**:
+   - Added Q5 link-cost, Dijkstra, and Bellman-Ford tables, filled Q7 default gateway IP/MAC template, and filled all three Q11 handshake/KEX tables (`report.md`, `+75/-45`), and updated `sessions/session-2.md`.
 
 ## Commands & Verification
 
@@ -833,8 +1090,13 @@
   - Re-ran `bash -n measure.sh` (`0` errors) and local mock `laptop` dry run with mock `netsh.exe` and `powershell.exe` (`398` lines), confirming `802.11ax`/`5 GHz`/`149`/`1201`/`88%` are preserved while `SSID`, `AP BSSID`, `Physical address`, `GUID`, and `Profile` are replaced with `<redacted>`.
 - **Post-Unredaction Check (`20:18`)**:
   - Re-ran `bash -n measure.sh` (`0` errors) and local mock `laptop` dry run (`388` lines), confirming unredacted `SSID`, `AP BSSID`, and `Physical address` print verbatim with zero `<redacted>` output.
+- **Task 5 Question 2 Calculations & Diff Check (`21:28`)**:
+  - Computed step durations and RTT ratios via Python from `measurements-laptop.txt` (`curl` downloads lines 444–449 and `tlscheck` trials lines 186–210, 296–325) and verified `report.md` formatting and diff hunks cleanly.
+- **Task 5 Question 3 Data & Diff Check (`21:44`)**:
+  - Verified all interface prefixes, public IPs, AS numbers, AS names, and announced prefixes directly from `measurements-laptop.txt` (lines 16, 85, 89, 91), `measurements-codespace.txt` (lines 13, 29, 33, 35), and `measurements-onyx.txt` (lines 14, 23, 27, 29), and verified all 6 diff blocks in `sessions/session-2.md` with `patch -u`.
+- **Task 5 Questions 5, 7, and 11 Verification (`22:28`)**:
+  - Computed Dijkstra steps, Bellman-Ford updates, gateway IPs/MACs, and all 36 `HT / MCT` rows programmatically from `measurements-laptop.txt`, `measurements-codespace.txt`, and `measurements-onyx.txt`, and verified the Prompt 12 unified diff block round-trips cleanly against `report.md` with `patch -u`.
 
 ## Open Items / Next Steps
 
-- Run `./measure.sh laptop`, `./measure.sh onyx`, and `./measure.sh codespace` in each target environment to generate final `measurements-<vantage>.txt` outputs for your report.
-- Commit `measure.sh` and `sessions/session-2.md` when ready.
+- Complete remaining prose answers in `report.md` (Task 5) and commit `report.md` and `sessions/session-2.md` when ready.

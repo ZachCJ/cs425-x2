@@ -45,9 +45,35 @@
 Link Layer:
 (Section 6.4 Figure 6.20)
 
-| Preamble | Dest. Address | Source Address | Type | Data | CRC |
-| :------: | :-----------: | :------------: | :--: | :--: | :-: |
-| Preset   | 
+| Preamble  | Dest. Address     | Source Address    | Type          | Data               | CRC       |
+| :------:  | :-----------:     | :------------:    | :--:          | :--:               | :-:       |
+| Preset    | 9c:29:76:03:0f:de | 6c:cd:d6:6d:d1:d1 | Native 802.11 | Network Layer      | Unknown   |
+| 0-8 Bytes | 8-14              | 14-20             | 20-22         | 22-1534            | 1534-1538 |
+Fraction: 0.949
+
+
+> I am ordering it by bytes and the Network Datagram does have half byte headers so it has .5 values. 
+
+Since we are using a MSS I can assume that there is a TCP header (Section 3.5) so the header is 40 bytes + 12 bytes of options (Section 4.3)
+
+Network Layer: 
+(Section 4.3 IPv4 Datagram)
+| Version | Header Length | Type of Service | Datagram Length | Identifier | Flags    | Fragmenation | TTL   | Upper Layer Protocol | Header Checksum | Source IP Address | Dest. IP Address | Options | Data + TCP Header    |
+| :-----: | :-----------: | :-------------: | :-------------: | :--------: | :---:    | :----------: | :-:   | :------------------: | :-------------: | :---------------: | :--------------: | :-----: | :--:                 |
+| 22-22.5 | 22.5-23       | 23-24           | 24-26           | 26-28      | 28-28.38 | 28.38-30     | 30-31 | 31-32                | 32-34           | 34-38             | 38-42            | 42-54   | 54-1534              |
+Fraction: 0.966
+
+Transport Layer: 
+(Section 3.5)
+| Source Port | Dest. Port | Sequence Number | Ack Number | Header Length | Unused to FIN | Recieve Window | Internet Checksum | Urgent Data Pointer | Data    |
+| :---------: | :--------: | :-------------: | :--------: | :-----------: | :-----------: | :------------: | :---------------: | :-----------------: | :--:    |
+| 54-56       | 56-58      | 58-62           | 62-66      | 66-66.5       | 66.5-68       | 68-70          | 70-72             | 72-74               | 74-1534 |
+Fraction: 0.986
+
+On top of Transport is then the TLS Record
+
+> Note: I am not putting the individual bits from Unused to ack because that would make the table uncessary large since they are each a few bits.
+
 
 
 
@@ -57,48 +83,127 @@ Link Layer:
 Laptop:
 
 Japan:  
-minimum connect: 
+minimum connect: T1: 219.094 ms / T2: 209.889 ms
 
 | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
 | :--:     | :--:       | :--:          | :--:          | :--:                           |
-| Times    | 
-| RTT      |
+| Times    | T1: 56.018 ms / T2: 40.680 ms | T1: 163.076 ms / T2: 169.209 ms | T1: 333.294 ms / T2: 342.845 ms | T1: 2839.414 ms / T2: 1658.785 ms |
+| RTT      | T1: 0.35 / T2: 0.25 | T1: 1.02 / T2: 1.06 | T1: 2.09 / T2: 2.15 | T1: 17.78 / T2: 10.39 |
 
 Utah:  
-minimum connect: 
+minimum connect: T1: 108.301 ms / T2: 87.289 ms
 
 | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
 | :--:     | :--:       | :--:          | :--:          | :--:                           |
-| Times    | 
-| RTT      |
+| Times    | T1: 66.940 ms / T2: 48.288 ms | T1: 41.361 ms / T2: 39.001 ms | T1: 49.100 ms / T2: 45.123 ms | T1: 45.054 ms / T2: 42.817 ms |
+| RTT      | T1: 1.69 / T2: 1.22 | T1: 1.04 / T2: 0.98 | T1: 1.24 / T2: 1.14 | T1: 1.14 / T2: 1.08 |
 
 Comparing with section 2.2
 
 TLS Check: 
 Japan:  
-minimum connect: 
+minimum connect: 159.726 ms
 
 | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
 | :--:     | :--:       | :--:          | :--:          | :--:                           |
-| Times    | 
-| RTT      |
+| Times    | min 37.258 ms / med 42.672 ms | min 159.726 ms / med 164.150 ms | min 324.963 ms / med 354.158 ms | N/A (closes after handshake) |
+| RTT      | min 0.23 / med 0.27 | min 1.00 / med 1.03 | min 2.03 / med 2.22 | N/A |
 
 Utah:  
-minimum connect: 
+minimum connect: 39.670 ms
 
 | From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
 | :--:     | :--:       | :--:          | :--:          | :--:                           |
-| Times    | 
-| RTT      |
+| Times    | min 49.310 ms / med 55.414 ms | min 39.670 ms / med 42.181 ms | min 42.452 ms / med 50.895 ms | N/A (closes after handshake) |
+| RTT      | min 1.24 / med 1.40 | min 1.00 / med 1.06 | min 1.07 / med 1.28 | N/A |
 
 
 ### Chapter 5 - The network layer, control plane
 
 3. **Who owns your addresses.** For each vantage point, give the interface address and prefix from the header, the public address, and the AS number, AS name and announced prefix RIPEstat returned for it. Which vantage points are behind a NAT? Compare the prefix on the interface with the prefix the AS announces to the world. Which routers know about each one, and which kind of routing protocol tells them? (sections 4.3, 5.3 and 5.4)
 
+| Vantage   | Interface Address & Prefix | Public Address | AS Number | AS Name | Announced Prefix |
+| :-------: | :------------------------: | :------------: | :-------: | :-----: | :--------------: |
+| Laptop    | `172.29.14.187/20` (`eth0`) | `67.60.217.222` | `AS11492` | `CABLEONE - CABLE ONE, INC.` | `67.60.217.0/24` |
+| Codespace | `10.0.1.173/16` (`eth0`) | `4.155.74.50` | `AS8075` | `MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation` | `4.144.0.0/12` |
+| Onyx      | `132.178.227.11/25` (`eno12399np0`) | `132.178.227.11` | `AS46662` | `BSU-AS - Boise State University` | `132.178.0.0/16` |
+
+My Laptop (desktop) and Codespace falls being a nat because they both have a prefix below 24 (Section 4.3.3). The Prefix lengths that are announce falls into the categories in the textbook. The /24 for a home network and /12 and /16 for for private networks (Section 4.3.3). The routers that announced the prefix should know each other scince they are likely the AS's routers so they would use the BGP protocol for routing (Section 5.4).
+
 4. **The AS path.** Using the route from Onyx to Utah and to Japan, make a table of every hop with its address and AS. Mark every place the path crosses from one AS into another, and write the AS path the way BGP would. Which hops are inside one AS, where an intra-AS protocol like OSPF picked the path? How many ASes did you predict, and how many were there? (sections 5.3 and 5.4)
 
+> Note the AS Crossings are marked in bold.
+
+Onyx to Utah
+| Hop Number | Address            | AS        |   
+| :--------: | :-----------:      | :---:     |
+| 1          | 132.178.227.1      | 46662     |
+| 2          | 10.1.2.53          | ???       |
+| 3          | 132.178.1.147      | 46662     |
+| 4          | 132.178.1.98       | 46662     |
+| **5**      | **209.249.232.13** | **6461**  |
+| 6          | ???                | ???       |
+| 7          | ???                | ???       |
+| 8          | ???                | ???       |
+| 9          | ???                | ???       |
+| **10**     | **4.69.220.109**   | **3356**  |
+| 11         |  4.35.168.186      | 3356      |
+| **12**     | **166.70.1.2**     | **6315**  |
+| 13         | 198.60.22.13       | 6315      |
+
+Onyx To Japan
+
+| Hop Number | Address             | AS        |   
+| :--------: | :-----------:       | :---:     |
+| 1          | 132.178.227.1       | 46662     |
+| 2          | 10.1.2.53           | ???       |
+| 3          | 132.178.1.147       | 46662     |
+| 4          | 132.178.1.98        | 46662     |
+| 5          | 74.118.19.33        | ???       |
+| 6          | 74.118.19.130       | ???       |
+| 7          | 64.57.28.206        | ???       |
+| 8          | 163.253.1.157       | ???       |
+| 9          | 163.253.2.55        | ???       |
+| **10**     | **203.181.248.142** | **2907**  |
+| **11**     | **203.178.136.157** | **2500**  |
+| 12         | 203.178.136.116     | 2500      |
+| 13         | 203.178.136.242     | 2500      |
+| 14         | 203.178.138.171     | 2500      |
+| **15**     | **150.65.7.130**    | **17932** |
+
+
+
 5. **Link state and distance vector by hand.** Build a graph with six nodes: your three vantage points (L, O, C) and Utah, Germany and Japan (U, G, J). Connect each vantage point to each mirror, nine links in all, and make each link's cost your minimum connect time between the two, rounded to the nearest millisecond. Run Dijkstra's algorithm from L and show the table the way section 5.2.1 does, one row per step. Then do one round of distance vector at J: start with only J's own link costs, receive the distance vectors of its three neighbors L, O and C, each still holding only its own link costs, and apply the Bellman-Ford equation once. Finally, the least-cost path from your laptop to Onyx in this graph goes through a mirror. Why does real traffic from your laptop to Onyx not go through Salt Lake City, and what decides the path instead? (sections 5.2 and 5.4)
+
+Link Costs (rounded minimum connect time in ms):
+
+| Vantage \ Mirror | Utah (`U`) | Germany (`G`) | Japan (`J`) |
+| :--------------: | :--------: | :-----------: | :---------: |
+| Laptop (`L`)     | 40 (`39.670 ms`) | 186 (`185.720 ms`) | 160 (`159.726 ms`) |
+| Onyx (`O`)       | 42 (`41.631 ms`) | 146 (`145.693 ms`) | 132 (`132.253 ms`) |
+| Codespace (`C`)  | 31 (`31.318 ms`) | 149 (`148.628 ms`) | 106 (`106.486 ms`) |
+
+Dijkstra's Algorithm from `L` (Section 5.2.1):
+
+| Step | `N'`      | `D(U), p(U)` | `D(C), p(C)` | `D(O), p(O)` | `D(J), p(J)` | `D(G), p(G)` |
+| :--: | :-------: | :----------: | :----------: | :----------: | :----------: | :----------: |
+| 0    | `L`       | `40, L`      | `∞`          | `∞`          | `160, L`     | `186, L`     |
+| 1    | `LU`      | —            | `71, U`      | `82, U`      | `160, L`     | `186, L`     |
+| 2    | `LUC`     | —            | —            | `82, U`      | `160, L`     | `186, L`     |
+| 3    | `LUCO`    | —            | —            | —            | `160, L`     | `186, L`     |
+| 4    | `LUCOJ`   | —            | —            | —            | —            | `186, L`     |
+| 5    | `LUCOJG`  | —            | —            | —            | —            | —            |
+
+Distance Vector at `J` (Initial DVs and 1 Round of Bellman-Ford):
+
+| Destination `y` | Initial `D_J(y)` | via `L`: `160 + D_L(y)` | via `O`: `132 + D_O(y)` | via `C`: `106 + D_C(y)` | Updated `D_J(y)` (Next Hop) |
+| :-------------: | :--------------: | :---------------------: | :---------------------: | :---------------------: | :-------------------------: |
+| `L`             | `160`            | `160 + 0 = 160`         | `132 + ∞ = ∞`           | `106 + ∞ = ∞`           | `160` (`L`)                 |
+| `O`             | `132`            | `160 + ∞ = ∞`           | `132 + 0 = 132`         | `106 + ∞ = ∞`           | `132` (`O`)                 |
+| `C`             | `106`            | `160 + ∞ = ∞`           | `132 + ∞ = ∞`           | `106 + 0 = 106`         | `106` (`C`)                 |
+| `U`             | `∞`              | `160 + 40 = 200`        | `132 + 42 = 174`        | `106 + 31 = 137`        | `137` (`C`)                 |
+| `G`             | `∞`              | `160 + 186 = 346`       | `132 + 146 = 278`       | `106 + 149 = 255`       | `255` (`C`)                 |
+| `J`             | `0`              | —                       | —                       | —                       | `0` (`J`)                   |
 
 6. **Near is not fast.** Compare the handshake times to the CDN and to Utah from each vantage point. Did `example.com` resolve to the same address everywhere, and which AS announces it? Use section 5.4 to explain how one address can be close to all three vantage points at once.
 
@@ -108,9 +213,9 @@ minimum connect:
 
 |   vantage     |   default gateway IP  | default gateway MAC Address   |
 | :-----------: | :-------------------: | :---------------------------: |
-| Laptop        |
-| Codespace     |
-| Onyx          |
+| Laptop        | `172.29.0.1` (`eth0`) | `00:15:5d:5f:c7:0c` |
+| Codespace     | `10.0.0.1` (`eth0`)   | `12:34:56:78:9a:bc` |
+| Onyx          | `132.178.227.1` (`eno12399np0`) | `0c:d0:f8:cf:ec:eb` |
 
 8. **Who checked your bytes.** Every byte of `Packages.gz` was checked for errors more than once on its way to you. List every check, from the link layer up to TLS, and say what each one covers, whether it is checked at every hop or only at the ends, and whether it would catch Trudy changing a byte on purpose. Which one is the only one that would, and why? (sections 3.3.2, 4.3.1, 6.2 and 8.3)
 
@@ -124,54 +229,54 @@ minimum connect:
 
 Laptop:
 
-| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
-| :---------: | :---------:          | :---------:                | :------: | :---------:        |
-| Boise State |
-| CDN         |
-| Utah        |
-| California  |
-| New York    |
-| Germany     |
-| Japan       |
-| bad expired |
-| bad host    |
-| bad signed  |
-| bad untrust |
-| bad revoked |
+| Target      | Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+| :---------: | :-----------------: | :------------------------: | :------: | :----------------: |
+| Boise State | min 27.210 ms / med 30.901 ms | 21.809 ms | 1.25 (med 1.42) | `X25519` |
+| CDN         | min 27.972 ms / med 34.664 ms | 21.649 ms | 1.29 (med 1.60) | `X25519` |
+| Utah        | min 42.452 ms / med 50.895 ms | 39.670 ms | 1.07 (med 1.28) | `X25519` |
+| California  | min 46.274 ms / med 50.827 ms | 38.846 ms | 1.19 (med 1.31) | `X25519` |
+| New York    | min 88.731 ms / med 91.888 ms | 83.778 ms | 1.06 (med 1.10) | `X25519` |
+| Germany     | min 193.771 ms / med 200.215 ms | 185.720 ms | 1.04 (med 1.08) | `X25519` |
+| Japan       | min 324.963 ms / med 354.158 ms | 159.726 ms | 2.03 (med 2.22) | `prime256v1` |
+| bad expired | 321.483 ms | 1115.338 ms | 0.29 | `prime256v1` |
+| bad host    | 331.420 ms | 71.231 ms | 4.65 | `prime256v1` |
+| bad signed  | 374.417 ms | 76.618 ms | 4.89 | `prime256v1` |
+| bad untrust | 4807.079 ms | 70.670 ms | 68.02 | `prime256v1` |
+| bad revoked | 36061.509 ms | 75.778 ms | 475.88 | `prime256v1` |
 
 Codespaces:
 
-| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
-| :---------: | :---------:          | :---------:                | :------: | :---------:        |
-| Boise State |
-| CDN         |
-| Utah        |
-| California  |
-| New York    |
-| Germany     |
-| Japan       |
-| bad expired |
-| bad host    |
-| bad signed  |
-| bad untrust |
-| bad revoked |
+| Target      | Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+| :---------: | :-----------------: | :------------------------: | :------: | :----------------: |
+| Boise State | min 8.203 ms / med 9.097 ms | 4.822 ms | 1.70 (med 1.89) | `X25519` |
+| CDN         | min 10.520 ms / med 10.857 ms | 5.068 ms | 2.08 (med 2.14) | `X25519` |
+| Utah        | min 35.428 ms / med 35.677 ms | 31.318 ms | 1.13 (med 1.14) | `X25519` |
+| California  | min 32.815 ms / med 33.549 ms | 23.994 ms | 1.37 (med 1.40) | `X25519` |
+| New York    | min 73.739 ms / med 75.061 ms | 71.455 ms | 1.03 (med 1.05) | `X25519` |
+| Germany     | min 153.863 ms / med 154.271 ms | 148.628 ms | 1.04 (med 1.04) | `X25519` |
+| Japan       | min 218.942 ms / med 224.550 ms | 106.486 ms | 2.06 (med 2.11) | `prime256v1` |
+| bad expired | 285.399 ms | 3110.799 ms | 0.09 | `prime256v1` |
+| bad host    | 263.322 ms | 4183.214 ms | 0.06 | `prime256v1` |
+| bad signed  | 720.776 ms | 3130.498 ms | 0.23 | `prime256v1` |
+| bad untrust | 258.588 ms | 1067.860 ms | 0.24 | `prime256v1` |
+| bad revoked | 296.643 ms | 5148.420 ms | 0.06 | `prime256v1` |
 
 Onyx:
 
-| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
-| :---------: | :---------:          | :---------:                | :------: | :---------:        |
-| Boise State |
-| CDN         |
-| Utah        |
-| California  |
-| New York    |
-| Germany     |
-| Japan       |
-| bad expired |
-| bad host    |
-| bad signed  |
-| bad untrust |
-| bad revoked |
+| Target      | Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+| :---------: | :-----------------: | :------------------------: | :------: | :----------------: |
+| Boise State | min 21.895 ms / med 23.610 ms | 17.079 ms | 1.28 (med 1.38) | `x25519` |
+| CDN         | min 36.002 ms / med 38.784 ms | 27.541 ms | 1.31 (med 1.41) | `x25519` |
+| Utah        | min 46.830 ms / med 57.934 ms | 41.631 ms | 1.12 (med 1.39) | `x25519` |
+| California  | min 37.924 ms / med 38.399 ms | 24.956 ms | 1.52 (med 1.54) | `x25519` |
+| New York    | min 55.767 ms / med 56.097 ms | 52.425 ms | 1.06 (med 1.07) | `x25519` |
+| Germany     | min 155.246 ms / med 155.629 ms | 145.693 ms | 1.07 (med 1.07) | `x25519` |
+| Japan       | min 273.352 ms / med 274.477 ms | 132.253 ms | 2.07 (med 2.08) | `secp256r1` |
+| bad expired | 258.740 ms | 7149.426 ms | 0.04 | `secp256r1` |
+| bad host    | 264.211 ms | 3156.808 ms | 0.08 | `secp256r1` |
+| bad signed  | 324.910 ms | 1098.816 ms | 0.30 | `secp256r1` |
+| bad untrust | 532.740 ms | 7174.345 ms | 0.07 | `secp256r1` |
+| bad revoked | 1293.666 ms | 3133.849 ms | 0.41 | `secp256r1` |
 
 12. **The cipher suite.** Take the cipher suite and the key exchange group from one of your connections apart. Which part provides confidentiality, which provides integrity, and where does authentication come from, given that it is not in the name at all? If your group name contains `MLKEM`, say what it is there to protect against. (sections 8.2, 8.3 and 8.6)
 
