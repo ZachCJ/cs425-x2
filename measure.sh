@@ -70,6 +70,16 @@ print_neighbors() {
     fi
 }
 
+redact_link_sensitive() {
+    sed -E \
+        -e 's/^([[:space:]]*(GUID|Physical [Aa]ddress|SSID|AP BSSID|BSSID|Profile|MAC Address)[[:space:]]*:[[:space:]]*).*/\1<redacted>/' \
+        -e 's/^([[:space:]]*Connected to )[^[:space:]]+/\1<redacted>/' \
+        -e 's/^([[:space:]]*addr )[0-9a-fA-F:]{17}/\1<redacted>/' \
+        -e 's/^([[:space:]]*ether )[0-9a-fA-F:]{17}/\1<redacted>/' \
+        -e 's/ESSID:"[^"]*"/ESSID:"<redacted>"/' \
+        -e 's/(Access Point:[[:space:]]*)[^[:space:]]+/\1<redacted>/'
+}
+
 print_laptop_link() {
     echo "--- laptop link ---"
     local uname_s
@@ -89,7 +99,7 @@ print_laptop_link() {
         echo "OS environment: WSL2 (querying Windows host link interfaces)"
         if [[ -n "$netsh_bin" ]]; then
             echo "[netsh.exe wlan show interfaces]"
-            "$netsh_bin" wlan show interfaces 2>&1 | tr -d '\r' || true
+            "$netsh_bin" wlan show interfaces 2>&1 | tr -d '\r' | redact_link_sensitive || true
             echo "Note: Windows netsh exposes standard, band, channel, signal %, and tx/rx rates (channel width and noise dBm are not reported by netsh)."
         else
             echo "Note: netsh.exe is not available here to inspect Windows Wi-Fi status."
@@ -108,14 +118,14 @@ print_laptop_link() {
     if [[ "$uname_s" == "Darwin" ]]; then
         if command -v system_profiler >/dev/null 2>&1; then
             echo "[system_profiler SPAirPortDataType]"
-            system_profiler SPAirPortDataType 2>&1 || true
+            system_profiler SPAirPortDataType 2>&1 | redact_link_sensitive || true
         fi
         if command -v ifconfig >/dev/null 2>&1; then
             local def_if
             def_if="$(route -n get default 2>/dev/null | awk '/interface:/ {print $2; exit}')"
             if [[ -n "$def_if" ]]; then
                 echo "[ifconfig $def_if]"
-                ifconfig "$def_if" 2>&1 || true
+                ifconfig "$def_if" 2>&1 | redact_link_sensitive || true
             fi
         fi
         return
@@ -134,18 +144,18 @@ print_laptop_link() {
     if [[ -d "/sys/class/net/${iface}/wireless" ]]; then
         if command -v iw >/dev/null 2>&1; then
             echo "[iw dev $iface link]"
-            iw dev "$iface" link 2>&1 || true
+            iw dev "$iface" link 2>&1 | redact_link_sensitive || true
             echo "[iw dev $iface info]"
-            iw dev "$iface" info 2>&1 || true
+            iw dev "$iface" info 2>&1 | redact_link_sensitive || true
         elif command -v iwconfig >/dev/null 2>&1; then
             echo "[iwconfig $iface]"
-            iwconfig "$iface" 2>&1 || true
+            iwconfig "$iface" 2>&1 | redact_link_sensitive || true
         else
             echo "Note: iw/iwconfig not found for Wi-Fi details."
         fi
         if command -v nmcli >/dev/null 2>&1; then
             echo "[nmcli active wifi]"
-            nmcli -f ACTIVE,SSID,MODE,CHAN,FREQ,RATE,SIGNAL,BARS,SECURITY dev wifi list --rescan no 2>&1 \
+            nmcli -f ACTIVE,MODE,CHAN,FREQ,RATE,SIGNAL,BARS,SECURITY dev wifi list --rescan no 2>&1 \
                 | grep -E '^(yes|ACTIVE)' || true
         fi
         if [[ -r /proc/net/wireless ]]; then

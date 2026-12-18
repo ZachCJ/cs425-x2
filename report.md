@@ -34,23 +34,16 @@
 
 ## Task 5 - Analyze
 
-> Note: I went back an forth redacting data from measure.sh getting the laptop interface, the questions require some of it which is why it's in. The laptop measurement is later because of that.
-
-> I've noticed differences between the 9th edition that was given by IA and the 7th edition that you mentioned you had so the sections may no be completely accurate to the 7th.
-
 ### Looking back - Chapters 1 through 4
 
 1. **Encapsulation.** Take one full-sized segment of the `Packages.gz` download from Utah as it arrives at your laptop. Draw the stack of headers around the file's bytes, from the link layer frame on the outside down to the TLS record on the inside, with the size of each header and trailer. Assume an MSS of 1,460 bytes and 12 bytes of TCP options. Draw it for the link your laptop used, then for the other one (an 802.11 frame if you were on a cable, an Ethernet frame if you were on Wi-Fi). What fraction of the bytes on the link is the file itself in each case? (sections 1.5, 3.5, 6.3, 7.3 and 8.6)
 
-Link Layer:
-(Section 6.4 Figure 6.20)
-
-| Preamble | Dest. Address | Source Address | Type | Data | CRC |
-| :------: | :-----------: | :------------: | :--: | :--: | :-: |
-| Preset   | 
-
-
-
+|   Layer                   | Types / Protocols |
+| :-----------------------: | :---------------: |
+| Link                      | Broadcast
+| Network                   |
+| Transport                 |
+| TLS (On Top of Transport) |
 
 2. **Counting round trips.** Take curl's times for the `Packages.gz` download from Utah and from Japan, from your laptop. They are running totals from the start, so subtract to get each step: the DNS lookup, the TCP handshake, the TLS handshake, and the wait from the end of the handshake to the first byte. Using your minimum connect time from `tlscheck` as the RTT, how many round trips is each step? Compare the total with the plain HTTP count from section 2.2 (or your X1 question 9). Then compare curl's TLS handshake time to Japan with `tlscheck`'s. If they differ by about a round trip, question 11 has the reason. (sections 2.2, 3.5 and 8.6)
 
@@ -106,12 +99,6 @@ minimum connect:
 
 7. **Which addresses change.** For each vantage point, give the default gateway's IP address and its MAC address from the neighbor table. For one segment of the Japan download, give the source and destination MAC and IP addresses of the frame as it leaves your laptop, and again as it leaves your first router. Which addresses changed and which did not? Look up the vendor of each gateway's MAC address from its first three bytes. If one has no vendor, look at the second lowest bit of its first byte and explain what it means. (sections 6.4.1 and 6.4.2)
 
-|   vantage     |   default gateway IP  | default gateway MAC Address   |
-| :-----------: | :-------------------: | :---------------------------: |
-| Laptop        |
-| Codespace     |
-| Onyx          |
-
 8. **Who checked your bytes.** Every byte of `Packages.gz` was checked for errors more than once on its way to you. List every check, from the link layer up to TLS, and say what each one covers, whether it is checked at every hop or only at the ends, and whether it would catch Trudy changing a byte on purpose. Which one is the only one that would, and why? (sections 3.3.2, 4.3.1, 6.2 and 8.3)
 
 9. **Your laptop's link.** From the header of your laptop's file, give the link it used and its rate. On Wi-Fi, also give the 802.11 standard, the band, the channel and width, the signal and the noise, and compute the SNR in dB. On a cable, give the link speed and duplex. How does that rate compare with the throughput of the Utah download, and was your prediction right? Then, whichever link you had, use section 7.3 to explain what 802.11 spends air time on that full-duplex switched Ethernet does not, and why that means a Wi-Fi link never delivers its transmit rate to TCP.
@@ -122,56 +109,7 @@ minimum connect:
 
 11. **The handshake.** Make a table of the handshake time divided by the minimum connect time for every target at each vantage point, along with the key exchange group each one used. TLS 1.3 takes one round trip. Which targets took about one, and which took about two? For a target that took two, find out why with `openssl s_client -trace` (look for a `HelloRetryRequest`) and explain it from the key exchange groups the client offered and the one the server picked. Is it the same at every vantage point? (section 8.6)
 
-Laptop:
-
-| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
-| :---------: | :---------:          | :---------:                | :------: | :---------:        |
-| Boise State |
-| CDN         |
-| Utah        |
-| California  |
-| New York    |
-| Germany     |
-| Japan       |
-| bad expired |
-| bad host    |
-| bad signed  |
-| bad untrust |
-| bad revoked |
-
-Codespaces:
-
-| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
-| :---------: | :---------:          | :---------:                | :------: | :---------:        |
-| Boise State |
-| CDN         |
-| Utah        |
-| California  |
-| New York    |
-| Germany     |
-| Japan       |
-| bad expired |
-| bad host    |
-| bad signed  |
-| bad untrust |
-| bad revoked |
-
-Onyx:
-
-| Target      |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
-| :---------: | :---------:          | :---------:                | :------: | :---------:        |
-| Boise State |
-| CDN         |
-| Utah        |
-| California  |
-| New York    |
-| Germany     |
-| Japan       |
-| bad expired |
-| bad host    |
-| bad signed  |
-| bad untrust |
-| bad revoked |
+| Target |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
 
 12. **The cipher suite.** Take the cipher suite and the key exchange group from one of your connections apart. Which part provides confidentiality, which provides integrity, and where does authentication come from, given that it is not in the name at all? If your group name contains `MLKEM`, say what it is there to protect against. (sections 8.2, 8.3 and 8.6)
 
