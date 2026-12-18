@@ -1,0 +1,431 @@
+=== x2 measure.sh  vantage=onyx ===
+date      2026-12-18T00:29:49Z
+hostname  onyx.boisestate.edu
+uname     Linux onyx.boisestate.edu 5.14.0-741.22.1.el9_9.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 10 17:29:31 EST 2026 x86_64 x86_64 x86_64 GNU/Linux
+commit    d09190c
+openssl   OpenSSL 3.5.8 25 Aug 2026 (Library: OpenSSL 3.5.8 25 Aug 2026)
+curl      curl 7.61.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 brotli/1.0.9 libidn2/2.3.0 libpsl/0.21.1 (+libidn2/2.3.0) libssh/0.10.4/openssl/zlib nghttp2/1.43.0
+--- ip -4 addr ---
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+4: eno12399np0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    altname enp75s0f0np0
+    inet 132.178.227.11/25 brd 132.178.227.127 scope global noprefixroute eno12399np0
+       valid_lft forever preferred_lft forever
+--- ip route ---
+default via 132.178.227.1 dev eno12399np0 proto static metric 100 
+132.178.227.0/25 dev eno12399np0 proto kernel scope link src 132.178.227.11 metric 100 
+--- ip neigh ---
+132.178.227.1 dev eno12399np0 lladdr 0c:d0:f8:cf:ec:eb REACHABLE 
+
+=== public address  00:29:49 ===
+132.178.227.11
+
+=== who owns 132.178.227.11  00:29:49 ===
+# vantage=onyx public address
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:05.248130","query_id":"20261218002950-a049432b-ca02-4a85-a63a-5251eac0b32e","process_time":16,"server_id":"app186","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:50.250778","data":{"asns":["46662"],"prefix":"132.178.0.0/16"}}
+# AS46662 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":false,"expiry":"2026-12-18T00:34:50.967279","query_id":"20261218002950-975a66ab-f221-49a0-b417-da430a588ce8","process_time":152,"server_id":"app175","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:50.975394","data":{"type":"as","resource":"46662","block":{"resource":"46080-47103","desc":"Assigned by ARIN","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"BSU-AS - Boise State University","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+=== who owns 23.185.0.4  00:29:51 ===
+# target=boise-state (www.boisestate.edu)
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:06.564194","query_id":"20261218002951-ee546aab-5e2a-4641-9560-b8a30e45cd32","process_time":7,"server_id":"app196","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:51.565067","data":{"asns":["54113"],"prefix":"23.185.0.0/24"}}
+# AS54113 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":false,"expiry":"2026-12-18T00:34:52.257672","query_id":"20261218002952-3b730fd2-7b29-48ad-817d-b4f80e01e9f9","process_time":151,"server_id":"app179","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:52.260930","data":{"type":"as","resource":"54113","block":{"resource":"53248-54271","desc":"Assigned by ARIN","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"FASTLY - Fastly, Inc.","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+=== who owns 172.66.147.243  00:29:52 ===
+# target=example (example.com)
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:07.878983","query_id":"20261218002952-908ff16a-b7d9-49db-bfb4-18466b48394c","process_time":13,"server_id":"app198","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:52.880935","data":{"asns":["13335"],"prefix":"172.66.144.0/20"}}
+# AS13335 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":true,"expiry":"2026-12-18T00:32:47.529815","query_id":"20261218002953-09aacbe3-0f1c-4278-ab68-efe9de6e9a01","process_time":9,"server_id":"app170","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:53.637659","data":{"type":"as","resource":"13335","block":{"resource":"13312-15359","desc":"Assigned by ARIN","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"CLOUDFLARENET - Cloudflare, Inc.","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+=== who owns 198.60.22.13  00:29:53 ===
+# target=utah (mirrors.xmission.com)
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:09.333542","query_id":"20261218002954-72a8cae1-a181-4274-bc0b-1e7476734878","process_time":19,"server_id":"app199","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:54.338100","data":{"asns":["6315"],"prefix":"198.60.22.0/24"}}
+# AS6315 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":false,"expiry":"2026-12-18T00:34:54.991869","query_id":"20261218002954-201915d7-02f7-4f0d-a822-a6df1a346970","process_time":116,"server_id":"app163","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:54.994620","data":{"type":"as","resource":"6315","block":{"resource":"5632-6655","desc":"Assigned by ARIN","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"XMISSION - XMission, L.C.","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+=== who owns 169.229.200.70  00:29:55 ===
+# target=berkeley (mirrors.ocf.berkeley.edu)
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:10.781183","query_id":"20261218002955-f5361c2e-72ac-4450-9164-08ebb58901f1","process_time":10,"server_id":"app176","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:55.782835","data":{"asns":["25"],"prefix":"169.229.0.0/16"}}
+# AS25 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":false,"expiry":"2026-12-18T00:34:59.948942","query_id":"20261218002959-20781280-d825-432c-8f9c-2694165c9f2d","process_time":161,"server_id":"app193","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:29:59.953758","data":{"type":"as","resource":"25","block":{"resource":"1-1876","desc":"Assigned by ARIN","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"UCB - University of California at Berkeley","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+=== who owns 129.21.171.72  00:30:00 ===
+# target=rit (mirrors.rit.edu)
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:15.645826","query_id":"20261218003000-70f3ca6e-8429-49f1-87ad-9714c6fe202e","process_time":13,"server_id":"app174","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:30:00.648345","data":{"asns":["4385"],"prefix":"129.21.0.0/16"}}
+# AS4385 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":false,"expiry":"2026-12-18T00:35:01.311633","query_id":"20261218003001-a48c36cc-1d8a-4d9b-ae3b-f4b088ddf976","process_time":124,"server_id":"app179","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:30:01.315554","data":{"type":"as","resource":"4385","block":{"resource":"3354-4607","desc":"Assigned by ARIN","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"RIT-ASN - Rochester Institute of Technology","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+=== who owns 131.188.12.211  00:30:02 ===
+# target=germany (ftp.fau.de)
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:18.204417","query_id":"20261218003003-e630c21b-a1f8-42e7-8405-b7030e8ee847","process_time":11,"server_id":"app182","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:30:03.206347","data":{"asns":["680"],"prefix":"131.188.0.0/16"}}
+# AS680 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":true,"expiry":"2026-12-18T00:34:57.624699","query_id":"20261218003006-6de5265b-d651-4a6a-b557-7702ada18cbd","process_time":8,"server_id":"app193","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:30:06.621159","data":{"type":"as","resource":"680","block":{"resource":"1-1876","desc":"Assigned by ARIN","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"DFN Verein zur Foerderung eines Deutschen Forschungsnetzes e.V.","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+=== who owns 150.65.7.130  00:30:07 ===
+# target=japan (ftp.jaist.ac.jp)
+{"messages":[],"see_also":[],"version":"1.1","data_call_name":"network-info","data_call_status":"supported","cached":false,"expiry":"2026-12-18T00:30:22.634470","query_id":"20261218003007-0406f79e-f42e-481e-b23d-f1f54c7204a1","process_time":17,"server_id":"app199","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:30:07.636941","data":{"asns":["17932"],"prefix":"150.65.0.0/16"}}
+# AS17932 overview
+{"messages":[],"see_also":[],"version":"1.3","data_call_name":"as-overview","data_call_status":"supported - based on 2.1","cached":false,"expiry":"2026-12-18T00:35:08.334986","query_id":"20261218003008-e03076ad-edcf-4d6d-99b3-64b101d53aeb","process_time":164,"server_id":"app164","build_version":"v0.13.0-2026.12.16","pipeline":"1579273","status":"ok","status_code":200,"time":"2026-12-18T00:30:08.342295","data":{"type":"as","resource":"17932","block":{"resource":"17408-18431","desc":"Assigned by APNIC","name":"IANA 16-bit Autonomous System (AS) Numbers Registry"},"holder":"JAIST - Japan Advanced Institute of Science and Technology","announced":true,"query_starttime":"2026-12-17T16:00:00","query_endtime":"2026-12-17T16:00:00"}}
+
+=== handshake boise-state  00:30:08 ===
+=== Target: www.boisestate.edu (port 443) ===
+Trial 1: dns 1.942 ms (23.185.0.4) | connect 17.239 ms (132.178.227.11:43640 -> 23.185.0.4:443) | handshake 23.490 ms (TLSv1.3, TLS_AES_128_GCM_SHA256, x25519)
+Trial 2: dns 1.913 ms (23.185.0.4) | connect 17.264 ms (132.178.227.11:43652 -> 23.185.0.4:443) | handshake 22.753 ms (TLSv1.3, TLS_AES_128_GCM_SHA256, x25519)
+Trial 3: dns 2.001 ms (23.185.0.4) | connect 17.315 ms (132.178.227.11:43662 -> 23.185.0.4:443) | handshake 22.897 ms (TLSv1.3, TLS_AES_128_GCM_SHA256, x25519)
+Trial 4: dns 1.738 ms (23.185.0.4) | connect 17.003 ms (132.178.227.11:43672 -> 23.185.0.4:443) | handshake 22.082 ms (TLSv1.3, TLS_AES_128_GCM_SHA256, x25519)
+Trial 5: dns 2.112 ms (23.185.0.4) | connect 17.244 ms (132.178.227.11:43682 -> 23.185.0.4:443) | handshake 23.653 ms (TLSv1.3, TLS_AES_128_GCM_SHA256, x25519)
+Certificate:
+  SANs: DNS:boise-state.implem-fe4.ps-pantheon.com, DNS:boisestate.edu, DNS:pan-live.boisestate.edu, DNS:www.boisestate.edu
+  Validity: 90.0 days total, 35.3 days left
+  Chain (3 certificates):
+    [0] Subject: CN = boise-state.implem-fe4.ps-pantheon.com
+        Issuer:  C = US, O = Let's Encrypt, CN = YR1
+    [1] Subject: C = US, O = Let's Encrypt, CN = YR1
+        Issuer:  C = US, O = ISRG, CN = Root YR
+    [2] Subject: C = US, O = ISRG, CN = Root YR
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X1
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:www.boisestate.edu)
+  links: ok (all 3 chain links verified)
+  root:  ok (cert[2] signed by trusted root (C = US, O = Internet Security Research Group, CN = ISRG Root X1))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (5 trials):
+  connect:   min 17.003 ms, median 17.244 ms
+  handshake: min 22.082 ms, median 22.897 ms
+exit_status=0
+=== handshake example  00:30:08 ===
+=== Target: example.com (port 443) ===
+Trial 1: dns 32.190 ms (104.20.23.154) | connect 11.220 ms (132.178.227.11:55000 -> 104.20.23.154:443) | handshake 37.449 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 2: dns 28.952 ms (172.66.147.243) | connect 11.405 ms (132.178.227.11:38404 -> 172.66.147.243:443) | handshake 19.611 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 3: dns 31.378 ms (104.20.23.154) | connect 11.043 ms (132.178.227.11:55010 -> 104.20.23.154:443) | handshake 19.718 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 4: dns 29.895 ms (172.66.147.243) | connect 11.385 ms (132.178.227.11:38410 -> 172.66.147.243:443) | handshake 19.674 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 5: dns 32.008 ms (172.66.147.243) | connect 11.443 ms (132.178.227.11:38420 -> 172.66.147.243:443) | handshake 19.920 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Certificate:
+  SANs: DNS:example.com, DNS:*.example.com
+  Validity: 90.0 days total, 67.0 days left
+  Chain (4 certificates):
+    [0] Subject: CN = example.com
+        Issuer:  C = US, O = SSL Corporation, CN = Cloudflare TLS Issuing ECC CA 3
+    [1] Subject: C = US, O = SSL Corporation, CN = Cloudflare TLS Issuing ECC CA 3
+        Issuer:  C = US, O = SSL Corporation, CN = SSL.com TLS Transit ECC CA R2
+    [2] Subject: C = US, O = SSL Corporation, CN = SSL.com TLS Transit ECC CA R2
+        Issuer:  C = US, O = SSL Corporation, CN = SSL.com TLS ECC Root CA 2022
+    [3] Subject: C = US, O = SSL Corporation, CN = SSL.com TLS ECC Root CA 2022
+        Issuer:  C = GB, ST = Greater Manchester, L = Salford, O = Comodo CA Limited, CN = AAA Certificate Services
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:example.com)
+  links: ok (all 4 chain links verified)
+  root:  ok (cert[2] signed by trusted root (C = US, O = SSL Corporation, CN = SSL.com TLS ECC Root CA 2022))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (5 trials):
+  connect:   min 11.043 ms, median 11.385 ms
+  handshake: min 19.611 ms, median 19.718 ms
+exit_status=0
+=== handshake utah  00:30:09 ===
+=== Target: mirrors.xmission.com (port 443) ===
+Trial 1: dns 28.373 ms (198.60.22.13) | connect 41.608 ms (132.178.227.11:43304 -> 198.60.22.13:443) | handshake 47.433 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 2: dns 32.146 ms (198.60.22.13) | connect 53.470 ms (132.178.227.11:43318 -> 198.60.22.13:443) | handshake 58.190 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 3: dns 31.980 ms (198.60.22.13) | connect 41.817 ms (132.178.227.11:58438 -> 198.60.22.13:443) | handshake 46.274 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 4: dns 29.247 ms (198.60.22.13) | connect 53.401 ms (132.178.227.11:58450 -> 198.60.22.13:443) | handshake 58.660 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 5: dns 28.937 ms (198.60.22.13) | connect 41.710 ms (132.178.227.11:58460 -> 198.60.22.13:443) | handshake 46.287 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Certificate:
+  SANs: DNS:*.xmission.com, DNS:xmission.com
+  Validity: 199.0 days total, 84.0 days left
+  Chain (2 certificates):
+    [0] Subject: C = US, ST = Utah, L = Salt Lake City, O = XMission, CN = *.xmission.com
+        Issuer:  C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1
+    [1] Subject: C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1
+        Issuer:  C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:*.xmission.com)
+  links: ok (all 2 chain links verified)
+  root:  ok (cert[0] signed by trusted root (C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (5 trials):
+  connect:   min 41.608 ms, median 41.817 ms
+  handshake: min 46.274 ms, median 47.433 ms
+exit_status=0
+=== handshake berkeley  00:30:09 ===
+=== Target: mirrors.ocf.berkeley.edu (port 443) ===
+Trial 1: dns 32.484 ms (169.229.200.70) | connect 25.170 ms (132.178.227.11:55834 -> 169.229.200.70:443) | handshake 38.585 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 2: dns 28.627 ms (169.229.200.70) | connect 25.174 ms (132.178.227.11:55844 -> 169.229.200.70:443) | handshake 40.089 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 3: dns 28.754 ms (169.229.200.70) | connect 25.057 ms (132.178.227.11:55848 -> 169.229.200.70:443) | handshake 42.066 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 4: dns 134.461 ms (169.229.200.70) | connect 24.952 ms (132.178.227.11:55864 -> 169.229.200.70:443) | handshake 38.001 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 5: dns 28.936 ms (169.229.200.70) | connect 25.271 ms (132.178.227.11:55880 -> 169.229.200.70:443) | handshake 39.228 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Certificate:
+  SANs: DNS:apt.ocf.berkeley.edu, DNS:apt.ocf.io, DNS:fallingrocks.ocf.berkeley.edu, DNS:fallingrocks.ocf.io, DNS:mirrors.ocf.berkeley.edu, DNS:mirrors.ocf.io
+  Validity: 90.0 days total, 36.7 days left
+  Chain (4 certificates):
+    [0] Subject: CN = fallingrocks.ocf.berkeley.edu
+        Issuer:  C = US, O = Let's Encrypt, CN = YE1
+    [1] Subject: C = US, O = Let's Encrypt, CN = YE1
+        Issuer:  C = US, O = ISRG, CN = Root YE
+    [2] Subject: C = US, O = ISRG, CN = Root YE
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X2
+    [3] Subject: C = US, O = Internet Security Research Group, CN = ISRG Root X2
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X1
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:mirrors.ocf.berkeley.edu)
+  links: ok (all 4 chain links verified)
+  root:  ok (cert[2] signed by trusted root (C = US, O = Internet Security Research Group, CN = ISRG Root X2))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (5 trials):
+  connect:   min 24.952 ms, median 25.170 ms
+  handshake: min 38.001 ms, median 39.228 ms
+exit_status=0
+=== handshake rit  00:30:10 ===
+=== Target: mirrors.rit.edu (port 443) ===
+Trial 1: dns 32.472 ms (129.21.171.72) | connect 52.543 ms (132.178.227.11:38140 -> 129.21.171.72:443) | handshake 56.595 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 2: dns 31.978 ms (129.21.171.72) | connect 52.527 ms (132.178.227.11:38144 -> 129.21.171.72:443) | handshake 55.882 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 3: dns 28.782 ms (129.21.171.72) | connect 52.517 ms (132.178.227.11:38148 -> 129.21.171.72:443) | handshake 55.803 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 4: dns 118.245 ms (129.21.171.72) | connect 52.550 ms (132.178.227.11:38152 -> 129.21.171.72:443) | handshake 55.830 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 5: dns 28.554 ms (129.21.171.72) | connect 52.647 ms (132.178.227.11:38166 -> 129.21.171.72:443) | handshake 55.920 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Certificate:
+  SANs: DNS:mirrors.rit.edu
+  Validity: 198.0 days total, 161.7 days left
+  Chain (2 certificates):
+    [0] Subject: CN = mirrors.rit.edu
+        Issuer:  C = US, O = SSL Corporation, CN = SSL.com TLS Issuing RSA CA R1
+    [1] Subject: C = US, O = SSL Corporation, CN = SSL.com TLS Issuing RSA CA R1
+        Issuer:  C = US, O = SSL Corporation, CN = SSL.com TLS RSA Root CA 2022
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:mirrors.rit.edu)
+  links: ok (all 2 chain links verified)
+  root:  ok (cert[1] signed by trusted root (C = US, O = SSL Corporation, CN = SSL.com TLS RSA Root CA 2022))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (5 trials):
+  connect:   min 52.517 ms, median 52.543 ms
+  handshake: min 55.803 ms, median 55.882 ms
+exit_status=0
+=== handshake germany  00:30:11 ===
+=== Target: ftp.fau.de (port 443) ===
+Trial 1: dns 2186.024 ms (131.188.12.211) | connect 145.804 ms (132.178.227.11:56926 -> 131.188.12.211:443) | handshake 157.600 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 2: dns 31.825 ms (131.188.12.211) | connect 145.672 ms (132.178.227.11:56938 -> 131.188.12.211:443) | handshake 155.617 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 3: dns 1883.951 ms (131.188.12.211) | connect 145.799 ms (132.178.227.11:56952 -> 131.188.12.211:443) | handshake 156.376 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 4: dns 28.752 ms (131.188.12.211) | connect 145.909 ms (132.178.227.11:56962 -> 131.188.12.211:443) | handshake 155.196 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Trial 5: dns 1028.257 ms (131.188.12.211) | connect 145.589 ms (132.178.227.11:56964 -> 131.188.12.211:443) | handshake 155.124 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, x25519)
+Certificate:
+  SANs: DNS:ftp.fau.de, DNS:ftp.uni-erlangen.de, DNS:ftp.rrze.uni-erlangen.de
+  Validity: 199.0 days total, 155.3 days left
+  Chain (3 certificates):
+    [0] Subject: C = DE, ST = Bayern, O = Friedrich-Alexander-Universitaet Erlangen-Nuernberg, CN = ftp.fau.de
+        Issuer:  C = GR, O = Hellenic Academic and Research Institutions CA, CN = GEANT TLS ECC 1
+    [1] Subject: C = GR, O = Hellenic Academic and Research Institutions CA, CN = GEANT TLS ECC 1
+        Issuer:  C = GR, O = Hellenic Academic and Research Institutions CA, CN = HARICA TLS ECC Root CA 2021
+    [2] Subject: C = GR, O = Hellenic Academic and Research Institutions CA, CN = HARICA TLS ECC Root CA 2021
+        Issuer:  C = GR, L = Athens, O = Hellenic Academic and Research Institutions Cert. Authority, CN = Hellenic Academic and Research Institutions ECC RootCA 2015
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:ftp.fau.de)
+  links: ok (all 3 chain links verified)
+  root:  ok (cert[1] signed by trusted root (C = GR, O = Hellenic Academic and Research Institutions CA, CN = HARICA TLS ECC Root CA 2021))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (5 trials):
+  connect:   min 145.589 ms, median 145.799 ms
+  handshake: min 155.124 ms, median 155.617 ms
+exit_status=0
+=== handshake japan  00:30:17 ===
+=== Target: ftp.jaist.ac.jp (port 443) ===
+Trial 1: dns 958.182 ms (150.65.7.130) | connect 132.169 ms (132.178.227.11:43334 -> 150.65.7.130:443) | handshake 274.805 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, secp256r1)
+Trial 2: dns 1032.577 ms (150.65.7.130) | connect 132.222 ms (132.178.227.11:45070 -> 150.65.7.130:443) | handshake 273.549 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, secp256r1)
+Trial 3: dns 31.376 ms (150.65.7.130) | connect 132.204 ms (132.178.227.11:45084 -> 150.65.7.130:443) | handshake 272.933 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, secp256r1)
+Trial 4: dns 1032.543 ms (150.65.7.130) | connect 132.331 ms (132.178.227.11:45090 -> 150.65.7.130:443) | handshake 274.257 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, secp256r1)
+Trial 5: dns 968.652 ms (150.65.7.130) | connect 132.210 ms (132.178.227.11:45092 -> 150.65.7.130:443) | handshake 274.288 ms (TLSv1.3, TLS_AES_256_GCM_SHA384, secp256r1)
+Certificate:
+  SANs: DNS:ftp.jaist.ac.jp
+  Validity: 90.0 days total, 64.6 days left
+  Chain (4 certificates):
+    [0] Subject: CN = ftp.jaist.ac.jp
+        Issuer:  C = US, O = Let's Encrypt, CN = YE2
+    [1] Subject: C = US, O = Let's Encrypt, CN = YE2
+        Issuer:  C = US, O = ISRG, CN = Root YE
+    [2] Subject: C = US, O = ISRG, CN = Root YE
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X2
+    [3] Subject: C = US, O = Internet Security Research Group, CN = ISRG Root X2
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X1
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:ftp.jaist.ac.jp)
+  links: ok (all 4 chain links verified)
+  root:  ok (cert[2] signed by trusted root (C = US, O = Internet Security Research Group, CN = ISRG Root X2))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (5 trials):
+  connect:   min 132.169 ms, median 132.210 ms
+  handshake: min 272.933 ms, median 274.257 ms
+exit_status=0
+
+=== bad certificate expired  00:30:23 ===
+=== Target: expired.badssl.com (port 443) ===
+Trial 1: dns 28.661 ms (104.154.89.105) | connect 49.464 ms (132.178.227.11:52692 -> 104.154.89.105:443) | handshake 519.030 ms (TLSv1.2, ECDHE-RSA-AES128-GCM-SHA256, secp256r1)
+Certificate:
+  SANs: DNS:*.badssl.com, DNS:badssl.com
+  Validity: 4.0 days total, -4267.0 days left
+  Chain (3 certificates):
+    [0] Subject: OU = Domain Control Validated, OU = PositiveSSL Wildcard, CN = *.badssl.com
+        Issuer:  C = GB, ST = Greater Manchester, L = Salford, O = COMODO CA Limited, CN = COMODO RSA Domain Validation Secure Server CA
+    [1] Subject: C = GB, ST = Greater Manchester, L = Salford, O = COMODO CA Limited, CN = COMODO RSA Domain Validation Secure Server CA
+        Issuer:  C = GB, ST = Greater Manchester, L = Salford, O = COMODO CA Limited, CN = COMODO RSA Certification Authority
+    [2] Subject: C = GB, ST = Greater Manchester, L = Salford, O = COMODO CA Limited, CN = COMODO RSA Certification Authority
+        Issuer:  C = SE, O = AddTrust AB, OU = AddTrust External TTP Network, CN = AddTrust External CA Root
+Checks:
+  dates: FAIL (cert[0] is expired)
+  name:  ok (matched SAN DNS:*.badssl.com)
+  links: ok (all 3 chain links verified)
+  root:  ok (cert[1] signed by trusted root (C = GB, ST = Greater Manchester, L = Salford, O = COMODO CA Limited, CN = COMODO RSA Certification Authority))
+  OpenSSL verdict: FAIL (certificate has expired)
+  Overall result:  FAIL
+Summary (1 trial):
+  connect:   min 49.464 ms, median 49.464 ms
+  handshake: min 519.030 ms, median 519.030 ms
+exit_status=2
+=== bad certificate wrong-host  00:30:24 ===
+=== Target: wrong.host.badssl.com (port 443) ===
+Trial 1: dns 142.812 ms (104.154.89.105) | connect 3109.855 ms (132.178.227.11:52704 -> 104.154.89.105:443) | handshake 273.769 ms (TLSv1.2, ECDHE-RSA-AES128-GCM-SHA256, secp256r1)
+Certificate:
+  SANs: DNS:*.badssl.com, DNS:badssl.com
+  Validity: 90.0 days total, 73.8 days left
+  Chain (3 certificates):
+    [0] Subject: CN = *.badssl.com
+        Issuer:  C = US, O = Let's Encrypt, CN = YR2
+    [1] Subject: C = US, O = Let's Encrypt, CN = YR2
+        Issuer:  C = US, O = ISRG, CN = Root YR
+    [2] Subject: C = US, O = ISRG, CN = Root YR
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X1
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  FAIL (host 'wrong.host.badssl.com' does not match any DNS SAN)
+  links: ok (all 3 chain links verified)
+  root:  ok (cert[2] signed by trusted root (C = US, O = Internet Security Research Group, CN = ISRG Root X1))
+  OpenSSL verdict: FAIL (hostname mismatch)
+  Overall result:  FAIL
+Summary (1 trial):
+  connect:   min 3109.855 ms, median 3109.855 ms
+  handshake: min 273.769 ms, median 273.769 ms
+exit_status=2
+=== bad certificate self-signed  00:30:28 ===
+=== Target: self-signed.badssl.com (port 443) ===
+Trial 1: dns 94.291 ms (104.154.89.105) | connect 50.106 ms (132.178.227.11:52716 -> 104.154.89.105:443) | handshake 808.730 ms (TLSv1.2, ECDHE-RSA-AES128-GCM-SHA256, secp256r1)
+Certificate:
+  SANs: DNS:*.badssl.com, DNS:badssl.com
+  Validity: 730.0 days total, 727.9 days left
+  Chain (1 certificate):
+    [0] Subject: C = US, ST = California, L = San Francisco, O = BadSSL, CN = *.badssl.com
+        Issuer:  C = US, ST = California, L = San Francisco, O = BadSSL, CN = *.badssl.com
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:*.badssl.com)
+  links: ok (single certificate in chain (no intermediate links))
+  root:  FAIL (no certificate in chain signed by a trusted root)
+  OpenSSL verdict: FAIL (self-signed certificate)
+  Overall result:  FAIL
+Summary (1 trial):
+  connect:   min 50.106 ms, median 50.106 ms
+  handshake: min 808.730 ms, median 808.730 ms
+exit_status=2
+=== bad certificate untrusted-root  00:30:29 ===
+=== Target: untrusted-root.badssl.com (port 443) ===
+Trial 1: dns 72.546 ms (104.154.89.105) | connect 1083.003 ms (132.178.227.11:52732 -> 104.154.89.105:443) | handshake 267.749 ms (TLSv1.2, ECDHE-RSA-AES128-GCM-SHA256, secp256r1)
+Certificate:
+  SANs: DNS:*.badssl.com, DNS:badssl.com
+  Validity: 730.0 days total, 727.9 days left
+  Chain (2 certificates):
+    [0] Subject: C = US, ST = California, L = San Francisco, O = BadSSL, CN = *.badssl.com
+        Issuer:  C = US, ST = California, L = San Francisco, O = BadSSL, CN = BadSSL Untrusted Root Certificate Authority
+    [1] Subject: C = US, ST = California, L = San Francisco, O = BadSSL, CN = BadSSL Untrusted Root Certificate Authority
+        Issuer:  C = US, ST = California, L = San Francisco, O = BadSSL, CN = BadSSL Untrusted Root Certificate Authority
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:*.badssl.com)
+  links: ok (all 2 chain links verified)
+  root:  FAIL (no certificate in chain signed by a trusted root)
+  OpenSSL verdict: FAIL (self-signed certificate in certificate chain)
+  Overall result:  FAIL
+Summary (1 trial):
+  connect:   min 1083.003 ms, median 1083.003 ms
+  handshake: min 267.749 ms, median 267.749 ms
+exit_status=2
+=== bad certificate revoked  00:30:30 ===
+=== Target: revoked.badssl.com (port 443) ===
+Trial 1: dns 151.700 ms (104.154.89.105) | connect 53.010 ms (132.178.227.11:49408 -> 104.154.89.105:443) | handshake 831.862 ms (TLSv1.2, ECDHE-ECDSA-AES128-GCM-SHA256, secp256r1)
+Certificate:
+  SANs: DNS:revoked.badssl.com
+  Validity: 90.0 days total, 59.8 days left
+  Chain (4 certificates):
+    [0] Subject: CN = revoked.badssl.com
+        Issuer:  C = US, O = Let's Encrypt, CN = YE1
+    [1] Subject: C = US, O = Let's Encrypt, CN = YE1
+        Issuer:  C = US, O = ISRG, CN = Root YE
+    [2] Subject: C = US, O = ISRG, CN = Root YE
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X2
+    [3] Subject: C = US, O = Internet Security Research Group, CN = ISRG Root X2
+        Issuer:  C = US, O = Internet Security Research Group, CN = ISRG Root X1
+Checks:
+  dates: ok (all certificates valid right now)
+  name:  ok (matched SAN DNS:revoked.badssl.com)
+  links: ok (all 4 chain links verified)
+  root:  ok (cert[2] signed by trusted root (C = US, O = Internet Security Research Group, CN = ISRG Root X2))
+  OpenSSL verdict: ok
+  Overall result:  ok
+Summary (1 trial):
+  connect:   min 53.010 ms, median 53.010 ms
+  handshake: min 831.862 ms, median 831.862 ms
+exit_status=0
+
+=== download utah  00:30:31 ===
+trial=1 http_code=200 size_bytes=13335627 speed_bps=17318996.000 tuple=132.178.227.11:38994->198.60.22.13:443 time_namelookup=0.029400 time_connect=0.071080 time_appconnect=0.134186 time_starttransfer=0.176204 time_total=0.770555 exit_status=0
+trial=2 http_code=200 size_bytes=13335627 speed_bps=15506543.000 tuple=132.178.227.11:39010->198.60.22.13:443 time_namelookup=0.029632 time_connect=0.071468 time_appconnect=0.136849 time_starttransfer=0.179043 time_total=0.860379 exit_status=0
+=== download japan  00:30:33 ===
+trial=1 http_code=200 size_bytes=13335627 speed_bps=531702.000 tuple=132.178.227.11:40964->150.65.7.130:443 time_namelookup=0.029656 time_connect=0.161840 time_appconnect=0.451830 time_starttransfer=0.830540 time_total=25.081276 exit_status=0
+trial=2 http_code=200 size_bytes=13335627 speed_bps=1008136.000 tuple=132.178.227.11:50814->150.65.7.130:443 time_namelookup=0.029130 time_connect=0.161295 time_appconnect=0.450449 time_starttransfer=0.601301 time_total=13.228211 exit_status=0
+
+=== route mirrors.xmission.com  00:31:11 ===
+Start: 2026-12-17T17:31:11-0700
+HOST: onyx.boisestate.edu         Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1. AS46662  132.178.227.1        0.0%     3    0.5   0.6   0.5   0.7   0.1
+  2. AS???    ???                 100.0     3    0.0   0.0   0.0   0.0   0.0
+  3. AS46662  132.178.1.147        0.0%     3    0.8   0.7   0.5   0.8   0.1
+  4. AS46662  132.178.1.98         0.0%     3    1.4   1.4   1.3   1.4   0.1
+  5. AS6461   209.249.232.13       0.0%     3   11.3  11.2  11.1  11.3   0.1
+  6. AS???    ???                 100.0     3    0.0   0.0   0.0   0.0   0.0
+  7. AS???    ???                 100.0     3    0.0   0.0   0.0   0.0   0.0
+  8. AS???    ???                 100.0     3    0.0   0.0   0.0   0.0   0.0
+  9. AS???    ???                 100.0     3    0.0   0.0   0.0   0.0   0.0
+ 10. AS3356   4.69.220.109         0.0%     3   28.1  27.7  27.5  28.1   0.4
+ 11. AS3356   4.35.168.186         0.0%     3   53.7  53.8  53.6  53.9   0.1
+ 12. AS6315   166.70.1.2           0.0%     3   53.7  53.7  53.7  53.8   0.0
+ 13. AS6315   198.60.22.13         0.0%     3   42.0  42.0  41.9  42.0   0.0
+=== route ftp.jaist.ac.jp  00:31:21 ===
+Start: 2026-12-17T17:31:22-0700
+HOST: onyx.boisestate.edu         Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1. AS46662  132.178.227.1        0.0%     3    0.6   0.6   0.6   0.6   0.0
+  2. AS???    ???                 100.0     3    0.0   0.0   0.0   0.0   0.0
+  3. AS46662  132.178.1.147        0.0%     3    0.6   0.7   0.6   0.7   0.0
+  4. AS46662  132.178.1.102        0.0%     3    1.0   0.9   0.9   1.0   0.0
+  5. AS???    74.118.19.33         0.0%     3    1.2   1.1   0.9   1.2   0.2
+  6. AS???    74.118.19.130        0.0%     3    8.8   8.8   8.7   8.8   0.1
+  7. AS???    64.57.28.206         0.0%     3   11.0  10.5   9.7  11.0   0.7
+  8. AS???    163.253.1.157        0.0%     3   26.1  26.5  26.1  27.1   0.5
+  9. AS???    163.253.2.55         0.0%     3   28.3  27.6  26.9  28.3   0.7
+        163.253.2.51                     
+     AS???    163.253.2.51
+        163.253.2.53                     
+     AS???    163.253.2.53
+ 10. AS2907   203.181.248.142      0.0%     3  124.4 123.0 122.2 124.4   1.2
+ 11. AS2500   203.178.136.157      0.0%     3  122.2 123.3 122.2 125.3   1.7
+ 12. AS2500   203.178.136.116      0.0%     3  122.7 122.5 122.4 122.7   0.2
+ 13. AS2500   203.178.136.242      0.0%     3  130.6 130.6 130.5 130.6   0.0
+ 14. AS2500   203.178.138.171      0.0%     3  132.3 132.4 132.3 132.5   0.1
+ 15. AS17932  150.65.7.130         0.0%     3  132.4 132.3 132.2 132.4   0.1
+
+=== neighbors  00:31:33 ===
+132.178.227.1 dev eno12399np0 lladdr 0c:d0:f8:cf:ec:eb REACHABLE 
+
+=== done in 104 s, 0 failed ===
