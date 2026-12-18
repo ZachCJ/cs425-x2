@@ -135,7 +135,7 @@ My Laptop (desktop) and Codespace falls being a nat because they both have a pre
 > Note the AS Crossings are marked in bold.
 
 Onyx to Utah
-| Hop Number | Address            | AS        |   
+| Hop Number | Address            | AS        |  
 | :--------: | :-----------:      | :---:     |
 | 1          | 132.178.227.1      | 46662     |
 | 2          | 10.1.2.53          | ???       |
@@ -150,6 +150,10 @@ Onyx to Utah
 | 11         |  4.35.168.186      | 3356      |
 | **12**     | **166.70.1.2**     | **6315**  |
 | 13         | 198.60.22.13       | 6315      |
+
+BGP: 46662 -> 6461 -> 3356 -> 6315 (Section 5.4.3)
+
+Hops 3,4,11, and 13 are intra-AS. 
 
 Onyx To Japan
 
@@ -171,7 +175,11 @@ Onyx To Japan
 | 14         | 203.178.138.171     | 2500      |
 | **15**     | **150.65.7.130**    | **17932** |
 
+BGP: 46662 -> 2907 -> 2500 -> 17932 (Section 5.4.3)
 
+Hops 3,4,12,13,and 14 are intra-AS.
+
+Japan had a total of 4 ASes on the path. I said 5-6 So I was off by 1-2 ASes. I likely over estimated how many ASes it would take to get to Washington for the Undersea cable. 
 
 5. **Link state and distance vector by hand.** Build a graph with six nodes: your three vantage points (L, O, C) and Utah, Germany and Japan (U, G, J). Connect each vantage point to each mirror, nine links in all, and make each link's cost your minimum connect time between the two, rounded to the nearest millisecond. Run Dijkstra's algorithm from L and show the table the way section 5.2.1 does, one row per step. Then do one round of distance vector at J: start with only J's own link costs, receive the distance vectors of its three neighbors L, O and C, each still holding only its own link costs, and apply the Bellman-Ford equation once. Finally, the least-cost path from your laptop to Onyx in this graph goes through a mirror. Why does real traffic from your laptop to Onyx not go through Salt Lake City, and what decides the path instead? (sections 5.2 and 5.4)
 
@@ -205,7 +213,13 @@ Distance Vector at `J` (Initial DVs and 1 Round of Bellman-Ford):
 | `G`             | `∞`              | `160 + 186 = 346`       | `132 + 146 = 278`       | `106 + 149 = 255`       | `255` (`C`)                 |
 | `J`             | `0`              | —                       | —                       | —                       | `0` (`J`)                   |
 
+The real path doesn't go through Salt Lake City because routers don't typically use the LS Routing Algorithimn for it's message complexity and that routers would need to broadcast to all other nodes (which isn't feasable with the current internet). (Section 5.2.2)
+
+> Note the tables above looked right to me when I checked it but it could be wrong (I got tired of filling and making tables. I have double checked them but I could've missed something.
+
 6. **Near is not fast.** Compare the handshake times to the CDN and to Utah from each vantage point. Did `example.com` resolve to the same address everywhere, and which AS announces it? Use section 5.4 to explain how one address can be close to all three vantage points at once.
+
+CDN Handshake Time: ,Utah Handshake Time: ,
 
 ### Chapters 6 and 7 - The link layer and wireless
 
