@@ -70,6 +70,111 @@ print_neighbors() {
     fi
 }
 
+redact_link_sensitive() {
+    sed -E \
+        -e 's/^([[:space:]]*(GUID|Physical [Aa]ddress|SSID|AP BSSID|BSSID|Profile|MAC Address)[[:space:]]*:[[:space:]]*).*/\1<redacted>/' \
+        -e 's/^([[:space:]]*Connected to )[^[:space:]]+/\1<redacted>/' \
+        -e 's/^([[:space:]]*addr )[0-9a-fA-F:]{17}/\1<redacted>/' \
+        -e 's/^([[:space:]]*ether )[0-9a-fA-F:]{17}/\1<redacted>/' \
+        -e 's/ESSID:"[^"]*"/ESSID:"<redacted>"/' \
+        -e 's/(Access Point:[[:space:]]*)[^[:space:]]+/\1<redacted>/'
+}
+
+print_laptop_link() {
+    echo "--- laptop link ---"
+    local uname_s
+    uname_s="$(uname -s 2>/dev/null)"
+
+    if grep -qi microsoft /proc/version 2>/dev/null; then
+        local netsh_bin ps_bin
+        netsh_bin="$(command -v netsh.exe 2>/dev/null || true)"
+        if [[ -z "$netsh_bin" && -x /mnt/c/Windows/System32/netsh.exe ]]; then
+            netsh_bin="/mnt/c/Windows/System32/netsh.exe"
+        fi
+        ps_bin="$(command -v powershell.exe 2>/dev/null || true)"
+        if [[ -z "$ps_bin" && -x /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe ]]; then
+            ps_bin="/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+        fi
+
+        echo "OS environment: WSL2 (querying Windows host link interfaces)"
+        if [[ -n "$netsh_bin" ]]; then
+            echo "[netsh.exe wlan show interfaces]"
+            "$netsh_bin" wlan show interfaces 2>&1 | tr -d '\r' | redact_link_sensitive || true
+            echo "Note: Windows netsh exposes standard, band, channel, signal %, and tx/rx rates (channel width and noise dBm are not reported by netsh)."
+        else
+            echo "Note: netsh.exe is not available here to inspect Windows Wi-Fi status."
+        fi
+        if [[ -n "$ps_bin" ]]; then
+            echo "[powershell.exe active adapters]"
+            "$ps_bin" -NoProfile -Command \
+                "Get-NetAdapter | Where-Object Status -eq 'Up' | Select-Object Name,InterfaceDescription,MediaType,LinkSpeed,FullDuplex | Format-List" \
+                2>&1 | tr -d '\r' || true
+        else
+            echo "Note: powershell.exe is not available here to inspect Windows Ethernet speed/duplex."
+        fi
+        return
+    fi
+
+    if [[ "$uname_s" == "Darwin" ]]; then
+        if command -v system_profiler >/dev/null 2>&1; then
+            echo "[system_profiler SPAirPortDataType]"
+            system_profiler SPAirPortDataType 2>&1 | redact_link_sensitive || true
+        fi
+        if command -v ifconfig >/dev/null 2>&1; then
+            local def_if
+            def_if="$(route -n get default 2>/dev/null | awk '/interface:/ {print $2; exit}')"
+            if [[ -n "$def_if" ]]; then
+                echo "[ifconfig $def_if]"
+                ifconfig "$def_if" 2>&1 | redact_link_sensitive || true
+            fi
+        fi
+        return
+    fi
+
+    local iface=""
+    if command -v ip >/dev/null 2>&1; then
+        iface="$(ip route show default 2>/dev/null | awk '/default/ {print $5; exit}')"
+    fi
+    if [[ -z "$iface" ]]; then
+        echo "Note: could not determine default network interface."
+        return
+    fi
+    echo "Default interface: $iface"
+
+    if [[ -d "/sys/class/net/${iface}/wireless" ]]; then
+        if command -v iw >/dev/null 2>&1; then
+            echo "[iw dev $iface link]"
+            iw dev "$iface" link 2>&1 | redact_link_sensitive || true
+            echo "[iw dev $iface info]"
+            iw dev "$iface" info 2>&1 | redact_link_sensitive || true
+        elif command -v iwconfig >/dev/null 2>&1; then
+            echo "[iwconfig $iface]"
+            iwconfig "$iface" 2>&1 | redact_link_sensitive || true
+        else
+            echo "Note: iw/iwconfig not found for Wi-Fi details."
+        fi
+        if command -v nmcli >/dev/null 2>&1; then
+            echo "[nmcli active wifi]"
+            nmcli -f ACTIVE,MODE,CHAN,FREQ,RATE,SIGNAL,BARS,SECURITY dev wifi list --rescan no 2>&1 \
+                | grep -E '^(yes|ACTIVE)' || true
+        fi
+        if [[ -r /proc/net/wireless ]]; then
+            echo "[/proc/net/wireless]"
+            cat /proc/net/wireless
+        fi
+    else
+        if command -v ethtool >/dev/null 2>&1; then
+            echo "[ethtool $iface]"
+            ethtool "$iface" 2>&1 | grep -E 'Settings for|Speed:|Duplex:|Link detected:' || ethtool "$iface" 2>&1 || true
+        else
+            echo "Note: ethtool not found; checking sysfs."
+        fi
+        if [[ -r "/sys/class/net/${iface}/speed" || -r "/sys/class/net/${iface}/duplex" ]]; then
+            echo "sysfs speed=$(cat "/sys/class/net/${iface}/speed" 2>/dev/null || echo unknown) duplex=$(cat "/sys/class/net/${iface}/duplex" 2>/dev/null || echo unknown)"
+        fi
+    fi
+}
+
 print_header() {
     local vantage="$1"
     printf '=== x2 measure.sh  vantage=%s ===\n' "$vantage"
@@ -100,6 +205,10 @@ print_header() {
 
     echo "--- ip neigh ---"
     print_neighbors
+
+    if [[ "$vantage" == "laptop" ]]; then
+        print_laptop_link
+    fi
     echo
 }
 

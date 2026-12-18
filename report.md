@@ -3,7 +3,7 @@
     Author: Zachary Johnston
     Due: December 17th 2026
 
-## Task 3 Predict
+## Task 3 - Predict
 
 1. For TLS 1.3, how many round trips the handshake takes, so how the handshake time should compare with the connect time to Japan.
 
@@ -32,7 +32,94 @@
 
     I don't think www.boisestate.edu will hand all of the certificates to onyx because onyx is local to the BSU netowrk so a certificate or two may be dropped from the chain. Also if I'm using the BSU VPN on my machine I could see the certificate chain changing by either adding or removing a certificate. 
 
-## Task 6 Catch the Agent
+## Task 5 - Analyze
+
+### Looking back - Chapters 1 through 4
+
+1. **Encapsulation.** Take one full-sized segment of the `Packages.gz` download from Utah as it arrives at your laptop. Draw the stack of headers around the file's bytes, from the link layer frame on the outside down to the TLS record on the inside, with the size of each header and trailer. Assume an MSS of 1,460 bytes and 12 bytes of TCP options. Draw it for the link your laptop used, then for the other one (an 802.11 frame if you were on a cable, an Ethernet frame if you were on Wi-Fi). What fraction of the bytes on the link is the file itself in each case? (sections 1.5, 3.5, 6.3, 7.3 and 8.6)
+
+|   Layer                   | Types / Protocols |
+| :-----------------------: | :---------------: |
+| Link                      | Broadcast
+| Network                   |
+| Transport                 |
+| TLS (On Top of Transport) |
+
+2. **Counting round trips.** Take curl's times for the `Packages.gz` download from Utah and from Japan, from your laptop. They are running totals from the start, so subtract to get each step: the DNS lookup, the TCP handshake, the TLS handshake, and the wait from the end of the handshake to the first byte. Using your minimum connect time from `tlscheck` as the RTT, how many round trips is each step? Compare the total with the plain HTTP count from section 2.2 (or your X1 question 9). Then compare curl's TLS handshake time to Japan with `tlscheck`'s. If they differ by about a round trip, question 11 has the reason. (sections 2.2, 3.5 and 8.6)
+
+Laptop:
+
+Japan:  
+minimum connect: 
+
+| From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+| :--:     | :--:       | :--:          | :--:          | :--:                           |
+| Times    | 
+| RTT      |
+
+Utah:  
+minimum connect: 
+
+| From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+| :--:     | :--:       | :--:          | :--:          | :--:                           |
+| Times    | 
+| RTT      |
+
+Comparing with section 2.2
+
+TLS Check: 
+Japan:  
+minimum connect: 
+
+| From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+| :--:     | :--:       | :--:          | :--:          | :--:                           |
+| Times    | 
+| RTT      |
+
+Utah:  
+minimum connect: 
+
+| From     | DNS lookup | TCP Handshake | TLS Handshake | End of Handshake to First Byte |
+| :--:     | :--:       | :--:          | :--:          | :--:                           |
+| Times    | 
+| RTT      |
+
+
+### Chapter 5 - The network layer, control plane
+
+3. **Who owns your addresses.** For each vantage point, give the interface address and prefix from the header, the public address, and the AS number, AS name and announced prefix RIPEstat returned for it. Which vantage points are behind a NAT? Compare the prefix on the interface with the prefix the AS announces to the world. Which routers know about each one, and which kind of routing protocol tells them? (sections 4.3, 5.3 and 5.4)
+
+4. **The AS path.** Using the route from Onyx to Utah and to Japan, make a table of every hop with its address and AS. Mark every place the path crosses from one AS into another, and write the AS path the way BGP would. Which hops are inside one AS, where an intra-AS protocol like OSPF picked the path? How many ASes did you predict, and how many were there? (sections 5.3 and 5.4)
+
+5. **Link state and distance vector by hand.** Build a graph with six nodes: your three vantage points (L, O, C) and Utah, Germany and Japan (U, G, J). Connect each vantage point to each mirror, nine links in all, and make each link's cost your minimum connect time between the two, rounded to the nearest millisecond. Run Dijkstra's algorithm from L and show the table the way section 5.2.1 does, one row per step. Then do one round of distance vector at J: start with only J's own link costs, receive the distance vectors of its three neighbors L, O and C, each still holding only its own link costs, and apply the Bellman-Ford equation once. Finally, the least-cost path from your laptop to Onyx in this graph goes through a mirror. Why does real traffic from your laptop to Onyx not go through Salt Lake City, and what decides the path instead? (sections 5.2 and 5.4)
+
+6. **Near is not fast.** Compare the handshake times to the CDN and to Utah from each vantage point. Did `example.com` resolve to the same address everywhere, and which AS announces it? Use section 5.4 to explain how one address can be close to all three vantage points at once.
+
+### Chapters 6 and 7 - The link layer and wireless
+
+7. **Which addresses change.** For each vantage point, give the default gateway's IP address and its MAC address from the neighbor table. For one segment of the Japan download, give the source and destination MAC and IP addresses of the frame as it leaves your laptop, and again as it leaves your first router. Which addresses changed and which did not? Look up the vendor of each gateway's MAC address from its first three bytes. If one has no vendor, look at the second lowest bit of its first byte and explain what it means. (sections 6.4.1 and 6.4.2)
+
+8. **Who checked your bytes.** Every byte of `Packages.gz` was checked for errors more than once on its way to you. List every check, from the link layer up to TLS, and say what each one covers, whether it is checked at every hop or only at the ends, and whether it would catch Trudy changing a byte on purpose. Which one is the only one that would, and why? (sections 3.3.2, 4.3.1, 6.2 and 8.3)
+
+9. **Your laptop's link.** From the header of your laptop's file, give the link it used and its rate. On Wi-Fi, also give the 802.11 standard, the band, the channel and width, the signal and the noise, and compute the SNR in dB. On a cable, give the link speed and duplex. How does that rate compare with the throughput of the Utah download, and was your prediction right? Then, whichever link you had, use section 7.3 to explain what 802.11 spends air time on that full-duplex switched Ethernet does not, and why that means a Wi-Fi link never delivers its transmit rate to TCP.
+
+10. **Is your link the bottleneck?** Compare the throughput of both downloads at all three vantage points. Was your laptop's link the bottleneck for Utah? For Japan? Use the slow start reasoning from X1 question 12, or section 3.7, to say what is limiting Japan instead. Section 7.3 also says 802.11 changes its transmit rate as the signal changes. If a laptop on Wi-Fi had its rate drop in the middle of the Japan download, what would that do to the TCP connection? (sections 3.7, 7.3)
+
+### Chapter 8 - Security
+
+11. **The handshake.** Make a table of the handshake time divided by the minimum connect time for every target at each vantage point, along with the key exchange group each one used. TLS 1.3 takes one round trip. Which targets took about one, and which took about two? For a target that took two, find out why with `openssl s_client -trace` (look for a `HelloRetryRequest`) and explain it from the key exchange groups the client offered and the one the server picked. Is it the same at every vantage point? (section 8.6)
+
+| Target |  Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
+
+12. **The cipher suite.** Take the cipher suite and the key exchange group from one of your connections apart. Which part provides confidentiality, which provides integrity, and where does authentication come from, given that it is not in the name at all? If your group name contains `MLKEM`, say what it is there to protect against. (sections 8.2, 8.3 and 8.6)
+
+13. **Who vouches for whom.** Draw the chain `www.boisestate.edu` sent to each vantage point, and the chain one of the mirrors sent. Where does each chain end, and where did that last certificate come from on each machine? Was your prediction about the three vantage points right? How many days is each leaf certificate valid in total, and why would a CA issue certificates that short on purpose? (section 8.3)
+
+14. **Five ways to fail.** For each `badssl.com` host, give the exit status, which of your four checks failed, and which property from section 8.1 each failed check protects. Did OpenSSL's verdict agree with yours every time? One of the five passed every check. Which one, and what would tlscheck have to do to catch it? Your four checks are not everything a browser checks. Name one more check a browser makes on the chain, and say what an attacker could do if nobody made it. Finally, for `untrusted-root.badssl.com` your links check passed, so every signature in that chain checks out. Why is a chain that holds together perfectly still worth nothing without the root check? (sections 8.1 and 8.3)
+
+15. **What the network still sees.** Pick the vantage point behind a NAT. List everything the person running that network could still learn about your Japan download even though it used TLS: the addresses and ports, the name of the site, how much you downloaded and when, and anything else your measurements show. Use your own numbers. Which of these does TLS 1.3 encrypt, and which does it leave in the clear, and why? (section 8.6, and the warning box in the chapter 8 notes)
+
+## Task 6 - Catch the Agent
 
 ### Post session1.md check
 

@@ -1,7 +1,7 @@
 # Session 2
 
 - **Session**: 2
-- **Date / Time**: 2026-12-17 16:24 -07:00 to 17:04 -07:00
+- **Date / Time**: 2026-12-17 16:24 -07:00 to 19:55 -07:00
 - **Repository State at Start**: Branch `main` (`390242b Gemini Error Correction`, up to date with `origin/main`); working tree had unstaged modifications in `report.md`. Existing session files in `sessions/`: `session-1.md`. Existing project files: `AGENTS.md`, `Makefile`, `measure.sh` (0 bytes), `report.md`, `tlscheck.c`, `ExampleShape`.
 
 ## Prompts & Goals
@@ -556,12 +556,144 @@
        ```
      - Updated `sessions/session-2.md` and `walkthrough.md`.
 
+8. **Re-add Laptop Link Section with Redaction (19:53)**:
+   > re add the laptop link section
+   - **Files Changed**:
+     - Modified `measure.sh` (`+109/-0` vs `HEAD` `3db912f`, 398 lines total):
+       ```diff
+       --- a/measure.sh
+       +++ b/measure.sh
+       @@ -70,6 +70,111 @@
+            fi
+        }
+        
+       +redact_link_sensitive() {
+       +    sed -E \
+       +        -e 's/^([[:space:]]*(GUID|Physical [Aa]ddress|SSID|AP BSSID|BSSID|Profile|MAC Address)[[:space:]]*:[[:space:]]*).*/\1<redacted>/' \
+       +        -e 's/^([[:space:]]*Connected to )[^[:space:]]+/\1<redacted>/' \
+       +        -e 's/^([[:space:]]*addr )[0-9a-fA-F:]{17}/\1<redacted>/' \
+       +        -e 's/^([[:space:]]*ether )[0-9a-fA-F:]{17}/\1<redacted>/' \
+       +        -e 's/ESSID:"[^"]*"/ESSID:"<redacted>"/' \
+       +        -e 's/(Access Point:[[:space:]]*)[^[:space:]]+/\1<redacted>/'
+       +}
+       +
+       +print_laptop_link() {
+       +    echo "--- laptop link ---"
+       +    local uname_s
+       +    uname_s="$(uname -s 2>/dev/null)"
+       +
+       +    if grep -qi microsoft /proc/version 2>/dev/null; then
+       +        local netsh_bin ps_bin
+       +        netsh_bin="$(command -v netsh.exe 2>/dev/null || true)"
+       +        if [[ -z "$netsh_bin" && -x /mnt/c/Windows/System32/netsh.exe ]]; then
+       +            netsh_bin="/mnt/c/Windows/System32/netsh.exe"
+       +        fi
+       +        ps_bin="$(command -v powershell.exe 2>/dev/null || true)"
+       +        if [[ -z "$ps_bin" && -x /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe ]]; then
+       +            ps_bin="/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+       +        fi
+       +
+       +        echo "OS environment: WSL2 (querying Windows host link interfaces)"
+       +        if [[ -n "$netsh_bin" ]]; then
+       +            echo "[netsh.exe wlan show interfaces]"
+       +            "$netsh_bin" wlan show interfaces 2>&1 | tr -d '\r' | redact_link_sensitive || true
+       +            echo "Note: Windows netsh exposes standard, band, channel, signal %, and tx/rx rates (channel width and noise dBm are not reported by netsh)."
+       +        else
+       +            echo "Note: netsh.exe is not available here to inspect Windows Wi-Fi status."
+       +        fi
+       +        if [[ -n "$ps_bin" ]]; then
+       +            echo "[powershell.exe active adapters]"
+       +            "$ps_bin" -NoProfile -Command \
+       +                "Get-NetAdapter | Where-Object Status -eq 'Up' | Select-Object Name,InterfaceDescription,MediaType,LinkSpeed,FullDuplex | Format-List" \
+       +                2>&1 | tr -d '\r' || true
+       +        else
+       +            echo "Note: powershell.exe is not available here to inspect Windows Ethernet speed/duplex."
+       +        fi
+       +        return
+       +    fi
+       +
+       +    if [[ "$uname_s" == "Darwin" ]]; then
+       +        if command -v system_profiler >/dev/null 2>&1; then
+       +            echo "[system_profiler SPAirPortDataType]"
+       +            system_profiler SPAirPortDataType 2>&1 | redact_link_sensitive || true
+       +        fi
+       +        if command -v ifconfig >/dev/null 2>&1; then
+       +            local def_if
+       +            def_if="$(route -n get default 2>/dev/null | awk '/interface:/ {print $2; exit}')"
+       +            if [[ -n "$def_if" ]]; then
+       +                echo "[ifconfig $def_if]"
+       +                ifconfig "$def_if" 2>&1 | redact_link_sensitive || true
+       +            fi
+       +        fi
+       +        return
+       +    fi
+       +
+       +    local iface=""
+       +    if command -v ip >/dev/null 2>&1; then
+       +        iface="$(ip route show default 2>/dev/null | awk '/default/ {print $5; exit}')"
+       +    fi
+       +    if [[ -z "$iface" ]]; then
+       +        echo "Note: could not determine default network interface."
+       +        return
+       +    fi
+       +    echo "Default interface: $iface"
+       +
+       +    if [[ -d "/sys/class/net/${iface}/wireless" ]]; then
+       +        if command -v iw >/dev/null 2>&1; then
+       +            echo "[iw dev $iface link]"
+       +            iw dev "$iface" link 2>&1 | redact_link_sensitive || true
+       +            echo "[iw dev $iface info]"
+       +            iw dev "$iface" info 2>&1 | redact_link_sensitive || true
+       +        elif command -v iwconfig >/dev/null 2>&1; then
+       +            echo "[iwconfig $iface]"
+       +            iwconfig "$iface" 2>&1 | redact_link_sensitive || true
+       +        else
+       +            echo "Note: iw/iwconfig not found for Wi-Fi details."
+       +        fi
+       +        if command -v nmcli >/dev/null 2>&1; then
+       +            echo "[nmcli active wifi]"
+       +            nmcli -f ACTIVE,MODE,CHAN,FREQ,RATE,SIGNAL,BARS,SECURITY dev wifi list --rescan no 2>&1 \
+       +                | grep -E '^(yes|ACTIVE)' || true
+       +        fi
+       +        if [[ -r /proc/net/wireless ]]; then
+       +            echo "[/proc/net/wireless]"
+       +            cat /proc/net/wireless
+       +        fi
+       +    else
+       +        if command -v ethtool >/dev/null 2>&1; then
+       +            echo "[ethtool $iface]"
+       +            ethtool "$iface" 2>&1 | grep -E 'Settings for|Speed:|Duplex:|Link detected:' || ethtool "$iface" 2>&1 || true
+       +        else
+       +            echo "Note: ethtool not found; checking sysfs."
+       +        fi
+       +        if [[ -r "/sys/class/net/${iface}/speed" || -r "/sys/class/net/${iface}/duplex" ]]; then
+       +            echo "sysfs speed=$(cat "/sys/class/net/${iface}/speed" 2>/dev/null || echo unknown) duplex=$(cat "/sys/class/net/${iface}/duplex" 2>/dev/null || echo unknown)"
+       +        fi
+       +    fi
+       +}
+       +
+        print_header() {
+            local vantage="$1"
+            printf '=== x2 measure.sh  vantage=%s ===\n' "$vantage"
+       @@ -100,6 +205,10 @@
+        
+            echo "--- ip neigh ---"
+            print_neighbors
+       +
+       +    if [[ "$vantage" == "laptop" ]]; then
+       +        print_laptop_link
+       +    fi
+            echo
+        }
+       ```
+     - Updated `sessions/session-2.md` and `walkthrough.md`.
+
 ## Key Decisions & Reasoning
 
 - **Sequential Session Numbering**: Checked `sessions/` and found `session-1.md` (`max = 1`), so initialized `sessions/session-2.md` without modifying `sessions/session-1.md`, and preserved unstaged changes in `report.md`.
 - **Single Unified Target Table (`TARGETS`)**: Placed all 12 targets (`7` handshake targets including `mirrors.ocf.berkeley.edu`, `5` `badssl.com` hosts, with `download` and `route` roles tagged on Utah and Japan) into one `TARGETS` array at lines 8–21 of `measure.sh` so every measured endpoint and its role are visible immediately at the top of the file.
 - **Build-First Guard & Clean `tee` Pipeline**: Runs argument validation and `make` before piping `run_measurements "$VANTAGE" 2>&1 | tee "$OUT_FILE"` (`exit "${PIPESTATUS[0]}"`). This ensures failed builds never run a stale binary or clobber an earlier `measurements-<vantage>.txt`, keeps `=== x2 measure.sh  vantage=... ===` on line 1 of the saved file (matching `ExampleShape`), and flushes `tee` synchronously before exiting.
-- **Cross-OS `laptop` Link Detection (`print_laptop_link` — added then removed)**: Initially implemented OS-aware link inspection across WSL2 (`netsh.exe`/`powershell.exe`), macOS (`system_profiler`), and native Linux (`iw`/`ethtool`), then removed the entire `laptop link` section per Prompt 7 to avoid capturing sensitive Wi-Fi/adapter identifiers (SSID, BSSID/MAC, device names) in saved logs.
+- **Cross-OS `laptop` Link Detection (`print_laptop_link` & `redact_link_sensitive`)**: Initially implemented OS-aware link inspection across WSL2, macOS, and native Linux, removed it in Prompt 7 (`dcb585f`) due to sensitive data concerns, and re-added it in Prompt 8 with `redact_link_sensitive()` (and omitting `SSID` from `nmcli`) so sensitive identifiers (`SSID`, `AP BSSID`/`BSSID`, `Physical address`/`MAC Address`/`addr`/`ether`, `GUID`, `Profile`, `ESSID`) are redacted as `<redacted>` while preserving radio type, band, channel, signal, rates, Ethernet speed, and duplex needed for Task 5.
 - **RIPEstat JSON Parsing (`extract_asns`)**: Uses `python3` `json` module first (available on Ubuntu/WSL2 and RHEL 9 Onyx), with `jq` and `grep` fallbacks, handling both numeric (`"13335"`) and `AS`-prefixed strings cleanly.
 - **Failure Counting & Retries**: Continues on any target/tool failure, retries `badssl.com` targets once when `tlscheck -4` exits with status `1`, excludes `badssl.com` from `failed_count`, and counts each failed handshake target or failed download target (non-zero `curl` exit or HTTP status `!= 200`) once in the final `=== done in <N> s, <M> failed ===` line.
 
@@ -569,19 +701,19 @@
 
 ### Per-File Summary
 
-- **[`measure.sh`](../measure.sh)** (`+388/-0` in `b4f2d78`, `+0/-99` in working tree; 289 lines total, mode `100755`):
+- **[`measure.sh`](../measure.sh)** (`+388/-0` in `b4f2d78`, `+0/-99` in `dcb585f`, `+109/-0` vs `HEAD` `3db912f`; 398 lines total, mode `100755`):
   - **Configuration (`TARGETS`, `DOWNLOAD_PATH`, lines 8–23)**: Single unified table of all handshake, `badssl`, download, and route targets.
   - **Helpers (`usage`, `utc_hms`, `has_role`, `extract_asns`, `print_neighbors`, lines 25–71)**: CLI usage output, UTC timestamps, role matching, RIPEstat ASN extraction, and neighbor table wrapper.
-  - **Header (`print_header`, lines 73–104)**: Vantage/date/host/uname/commit/OpenSSL/curl/interface/route/neighbor output (with `print_laptop_link` removed).
-  - **RIPEstat & Measurement Pipeline (`query_ripestat_for_ip`, `run_measurements`, lines 106–265)**: Executes Sections 1–7 in exact `ExampleShape` marker order and outputs final `$SECONDS` / `$failed_count` summary.
-  - **Entrypoint (lines 267–289)**: Strict single-argument validation (`laptop|onyx|codespace`), `make` build check, and `tee` capture to `measurements-<vantage>.txt`.
+  - **Header & Link Inspection (`redact_link_sensitive`, `print_laptop_link`, `print_header`, lines 73–213)**: Vantage/date/host/uname/commit/OpenSSL/curl/interface/route/neighbor output plus OS-specific laptop link inspection with sensitive identifier redaction.
+  - **RIPEstat & Measurement Pipeline (`query_ripestat_for_ip`, `run_measurements`, lines 215–374)**: Executes Sections 1–7 in exact `ExampleShape` marker order and outputs final `$SECONDS` / `$failed_count` summary.
+  - **Entrypoint (lines 376–398)**: Strict single-argument validation (`laptop|onyx|codespace`), `make` build check, and `tee` capture to `measurements-<vantage>.txt`.
 - **[`sessions/session-2.md`](./session-2.md)** (created & updated in working tree):
   - Captures Session 2 prompts, line-by-line unified diff of `measure.sh`, decisions, verification runs, and open items.
 - **[`report.md`](../report.md)**: Pre-existing unstaged changes left untouched.
 
 ### Line-by-Line Changes
 
-- Full unified diff blocks (`+388/-0` in Prompt 6 / commit `b4f2d78` and `+0/-99` in Prompt 7 vs `HEAD`) for `measure.sh` are embedded under Prompts 6 and 7 above.
+- Full unified diff blocks (`+388/-0` in Prompt 6 / commit `b4f2d78`, `+0/-99` in Prompt 7 / commit `dcb585f`, and `+109/-0` in Prompt 8 vs `HEAD` `3db912f`) for `measure.sh` are embedded under Prompts 6, 7, and 8 above.
 
 ### Chronological Edit History
 
@@ -593,8 +725,10 @@
    - Added `2>&1` inside `curl_out=$(curl ...)` (line 325) so curl error messages and `-w` metrics remain ordered in `stdout`/`tee` (`+1/-1` within uncommitted `measure.sh`, net `+388/-0` vs `HEAD`).
 4. **16:48 (`sessions/session-2.md` & `walkthrough.md` update)**:
    - Logged all Session 2 prompts, `git diff measure.sh`, local mock verification, and live Onyx verification in `sessions/session-2.md` and `walkthrough.md`.
-5. **17:04 (`measure.sh` laptop link removal & log update)**:
+5. **17:04 (commit `dcb585f` — `Laptop measurement`)**:
    - Removed `print_laptop_link()` and its call site from `print_header()` in `measure.sh` (`+0/-99`, 289 lines total) and updated `sessions/session-2.md` and `walkthrough.md`.
+6. **19:55 (`measure.sh` laptop link re-addition with redaction)**:
+   - Re-added `print_laptop_link()` and its call in `print_header()`, plus `redact_link_sensitive()` (`+109/-0` vs `HEAD` `3db912f`, 398 lines total) to mask sensitive SSID/BSSID/MAC/GUID/Profile identifiers while reporting link attributes; updated `sessions/session-2.md` and `walkthrough.md`.
 
 ## Commands & Verification
 
@@ -617,6 +751,8 @@
   - Cleaned up `/tmp/measure_val` on Onyx after verifying `measurements-onyx.txt`.
 - **Post-Removal Check (`17:04`)**:
   - Re-ran `bash -n measure.sh` (`0` errors) and local mock `laptop` dry run (`289` lines), confirming `tee` parity, exit `0`, and zero `laptop link` / `netsh` / `powershell` / `system_profiler` output.
+- **Post-Re-Addition Check (`19:55`)**:
+  - Re-ran `bash -n measure.sh` (`0` errors) and local mock `laptop` dry run with mock `netsh.exe` and `powershell.exe` (`398` lines), confirming `802.11ax`/`5 GHz`/`149`/`1201`/`88%` are preserved while `SSID`, `AP BSSID`, `Physical address`, `GUID`, and `Profile` are replaced with `<redacted>`.
 
 ## Open Items / Next Steps
 
