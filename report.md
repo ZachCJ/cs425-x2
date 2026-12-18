@@ -219,7 +219,13 @@ The real path doesn't go through Salt Lake City because routers don't typically 
 
 6. **Near is not fast.** Compare the handshake times to the CDN and to Utah from each vantage point. Did `example.com` resolve to the same address everywhere, and which AS announces it? Use section 5.4 to explain how one address can be close to all three vantage points at once.
 
-CDN Handshake Time: ,Utah Handshake Time: ,
+| Vantage | CDN Handshake Time (`example.com`) | Utah Handshake Time (`mirrors.xmission.com`) | `example.com` Resolved IPs (5 trials) | `example.com` AS (`who owns 104.20.23.154`) |
+| --- | --- | --- | --- | --- |
+| Laptop | `min 27.972 ms` / `med 34.664 ms` | `min 42.452 ms` / `med 50.895 ms` | `104.20.23.154` (trial 1), `172.66.147.243` (trials 2-5) | `AS13335` (`CLOUDFLARENET - Cloudflare, Inc.`, `104.20.16.0/20`) |
+| Codespaces | `min 10.520 ms` / `med 10.857 ms` | `min 35.428 ms` / `med 35.677 ms` | `104.20.23.154` (trials 1-4), `172.66.147.243` (trial 5) | `AS13335` (`CLOUDFLARENET - Cloudflare, Inc.`, `104.20.16.0/20`) |
+| Onyx | `min 36.002 ms` / `med 38.784 ms` | `min 46.830 ms` / `med 57.934 ms` | `172.66.147.243` (trials 1, 5), `104.20.23.154` (trials 2-4) | `AS13335` (`CLOUDFLARENET - Cloudflare, Inc.`, `104.20.16.0/20`) |
+
+The reason why one address can be close to all three vantage points is because the aclual web servers are made to resolve to the same IP address for DNS server validation. (Section 5.4.6)
 
 ### Chapters 6 and 7 - The link layer and wireless
 
@@ -230,6 +236,8 @@ CDN Handshake Time: ,Utah Handshake Time: ,
 | Laptop        | `172.29.0.1` (`eth0`) | `00:15:5d:5f:c7:0c` |
 | Codespace     | `10.0.0.1` (`eth0`)   | `12:34:56:78:9a:bc` |
 | Onyx          | `132.178.227.1` (`eno12399np0`) | `0c:d0:f8:cf:ec:eb` |
+
+
 
 8. **Who checked your bytes.** Every byte of `Packages.gz` was checked for errors more than once on its way to you. List every check, from the link layer up to TLS, and say what each one covers, whether it is checked at every hop or only at the ends, and whether it would catch Trudy changing a byte on purpose. Which one is the only one that would, and why? (sections 3.3.2, 4.3.1, 6.2 and 8.3)
 
@@ -258,6 +266,9 @@ Laptop:
 | bad untrust | 4807.079 ms | 70.670 ms | 68.02 | `prime256v1` |
 | bad revoked | 36061.509 ms | 75.778 ms | 475.88 | `prime256v1` |
 
+Targets that took about 1 RTT: New York and Germany
+Targets that took about 2 RTT: Japan (Most of the Bad targets took above 2)
+
 Codespaces:
 
 | Target      | Handshake Time (HT) | Minimum Connect Time (MCT) | HT / MCT | Key Exchange Group |
@@ -274,6 +285,9 @@ Codespaces:
 | bad signed  | 720.776 ms | 3130.498 ms | 0.23 | `prime256v1` |
 | bad untrust | 258.588 ms | 1067.860 ms | 0.24 | `prime256v1` |
 | bad revoked | 296.643 ms | 5148.420 ms | 0.06 | `prime256v1` |
+
+Targets that took about 1 RTT: Utah, New York, and Germany
+Targets that took about 2 RTT: CDN and Japan
 
 Onyx:
 
@@ -292,13 +306,50 @@ Onyx:
 | bad untrust | 532.740 ms | 7174.345 ms | 0.07 | `secp256r1` |
 | bad revoked | 1293.666 ms | 3133.849 ms | 0.41 | `secp256r1` |
 
+Targets that took about 1 RTT: New York and Germany
+Targets that took about 2 RTT: Japan
+
 12. **The cipher suite.** Take the cipher suite and the key exchange group from one of your connections apart. Which part provides confidentiality, which provides integrity, and where does authentication come from, given that it is not in the name at all? If your group name contains `MLKEM`, say what it is there to protect against. (sections 8.2, 8.3 and 8.6)
+
+For my Connection from my laptop to Boise State: 
+
+| Cipher                 | Confidentiality | Integrity | Authentication |
+| :----:                 | :-------------: | :-------: | :------------: |
+| TLS_AES_256_GCM_SHA384 | AES             | SHA384    | GCM            |
+
+The group does not contain MLKEM.
 
 13. **Who vouches for whom.** Draw the chain `www.boisestate.edu` sent to each vantage point, and the chain one of the mirrors sent. Where does each chain end, and where did that last certificate come from on each machine? Was your prediction about the three vantage points right? How many days is each leaf certificate valid in total, and why would a CA issue certificates that short on purpose? (section 8.3)
 
+**`www.boisestate.edu`**:
+
+| Chain Hop | Laptop | Onyx | Codespace |
+| :-------: | :----: | :--: | :-------: |
+| `[0]` (Leaf) | Subject: `CN = boise-state.implem-fe4.ps-pantheon.com`; Issuer: `C = US, O = Let's Encrypt, CN = YR1` | Subject: `CN = boise-state.implem-fe4.ps-pantheon.com`; Issuer: `C = US, O = Let's Encrypt, CN = YR1` | Subject: `CN = boise-state.implem-fe4.ps-pantheon.com`; Issuer: `C = US, O = Let's Encrypt, CN = YR1` |
+| `[1]` | Subject: `C = US, O = Let's Encrypt, CN = YR1`; Issuer: `C = US, O = ISRG, CN = Root YR` | Subject: `C = US, O = Let's Encrypt, CN = YR1`; Issuer: `C = US, O = ISRG, CN = Root YR` | Subject: `C = US, O = Let's Encrypt, CN = YR1`; Issuer: `C = US, O = ISRG, CN = Root YR` |
+| `[2]` | Subject: `C = US, O = ISRG, CN = Root YR`; Issuer: `C = US, O = Internet Security Research Group, CN = ISRG Root X1` | Subject: `C = US, O = ISRG, CN = Root YR`; Issuer: `C = US, O = Internet Security Research Group, CN = ISRG Root X1` | Subject: `C = US, O = ISRG, CN = Root YR`; Issuer: `C = US, O = Internet Security Research Group, CN = ISRG Root X1` |
+| Chain End (Trusted Root) | `cert[2]` signed by `C = US, O = Internet Security Research Group, CN = ISRG Root X1` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) | `cert[2]` signed by `C = US, O = Internet Security Research Group, CN = ISRG Root X1` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) | `cert[2]` signed by `C = US, O = Internet Security Research Group, CN = ISRG Root X1` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) |
+| Leaf Validity | `90.0 days total` (`35.2 days left`) | `90.0 days total` (`35.2 days left`) | `90.0 days total` (`35.2 days left`) |
+
+**`mirrors.xmission.com` (Utah mirror)**:
+
+| Chain Hop | Laptop | Onyx | Codespace |
+| :-------: | :----: | :--: | :-------: |
+| `[0]` (Leaf) | Subject: `C = US, ST = Utah, L = Salt Lake City, O = XMission, CN = *.xmission.com`; Issuer: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` | Subject: `C = US, ST = Utah, L = Salt Lake City, O = XMission, CN = *.xmission.com`; Issuer: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` | Subject: `C = US, ST = Utah, L = Salt Lake City, O = XMission, CN = *.xmission.com`; Issuer: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` |
+| `[1]` | Subject: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1`; Issuer: `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` | Subject: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1`; Issuer: `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` | Subject: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1`; Issuer: `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` |
+| Chain End (Trusted Root) | `cert[1]` signed by `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) | `cert[0]` signed by `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` (matched directly in Onyx's local system CA store via `SSL_CTX_set_default_verify_paths`) | `cert[1]` signed by `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) |
+| Leaf Validity | `199.0 days total` (`83.9 days left`) | `199.0 days total` (`83.9 days left`) | `199.0 days total` (`83.9 days left`) |
+
+
+The chains all end with a trusted root. They come from a local CA store the OpennSSL manages. My prediction was incorrect which makes sense since even if you are in a network the Certificate chain should be the same for a particular web server. Each leag is valid for 90 days abd this is useful so if the certificate is compromised in some way they automatically expire and don't get renewed until the issues that cuase it are fixed. People can cause problems if they obtain the certificate of a trusted website. 
+(Section 8.3.3)
+
 14. **Five ways to fail.** For each `badssl.com` host, give the exit status, which of your four checks failed, and which property from section 8.1 each failed check protects. Did OpenSSL's verdict agree with yours every time? One of the five passed every check. Which one, and what would tlscheck have to do to catch it? Your four checks are not everything a browser checks. Name one more check a browser makes on the chain, and say what an attacker could do if nobody made it. Finally, for `untrusted-root.badssl.com` your links check passed, so every signature in that chain checks out. Why is a chain that holds together perfectly still worth nothing without the root check? (sections 8.1 and 8.3)
 
+OpemSSL's verdict did not agree with mine every time. The revoked.badssl.com Failed OpenSSL's and passed my checks. TLS would need to be able to check with the root certicicate authority issuer whether the certificate itself is still valid (The 9th edition of the book does not contain the OpenSSL checks). A root certificate is a generally agreed upon trusted body, since certificates are issued typically by CAs they are the basis of the trustworthyness of a chain. Otherwise anyone could self validate which wouldn't be trustworthy in the slightests.
+
 15. **What the network still sees.** Pick the vantage point behind a NAT. List everything the person running that network could still learn about your Japan download even though it used TLS: the addresses and ports, the name of the site, how much you downloaded and when, and anything else your measurements show. Use your own numbers. Which of these does TLS 1.3 encrypt, and which does it leave in the clear, and why? (section 8.6, and the warning box in the chapter 8 notes)
+
 
 ## Task 6 - Catch the Agent
 
@@ -453,3 +504,8 @@ I removed the -1 from the count totals for the printout. It's not a major error,
 ### Commentary on AI's work
 
 Gemini did not generate any documentation for the code initially, which hurts the maintainability of the program. In my opinion, AI agents should always default to generating documentation.
+
+## Why it isn't fully complete
+
+I ran into some fun issues this week but it's mostly my fault because I misread canvas thinking that it was due Friday so I didn't pace myself correctly, I didn't figure it out until Wednesday. Hopefully the questions I answered are enough to get an okay score.
+Normally I'm more on top of things but I guess I just couldn't hit a stride this semester no matter what I did. I would've taken the exam if I remembered to schedule it, but I spent all my time on Senior Design post Thanksgiving so it left everything else being cramped. I was going to work on it on Tuesday but my car had issues that left me stranded waiting for help for a few hours. Even through the struggles I've been having I still enjoyed this class it's mainly been my end and external issues that've been holding me back. Though I do hate that textbook and I think the 9th edition that the Inclusive Access thing gave is pretty different from the 7th edition which I think I remember you mentioning was the version you were using. I did spend over 10 hours on this so maybe it's just my efficency. 

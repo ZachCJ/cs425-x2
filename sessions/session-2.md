@@ -1,7 +1,7 @@
 # Session 2
 
 - **Session**: 2
-- **Date / Time**: 2026-12-17 16:24 -07:00 to 22:28 -07:00
+- **Date / Time**: 2026-12-17 16:24 -07:00 to 23:24 -07:00
 - **Repository State at Start**: Branch `main` (`390242b Gemini Error Correction`, up to date with `origin/main`); working tree had unstaged modifications in `report.md`. Existing session files in `sessions/`: `session-1.md`. Existing project files: `AGENTS.md`, `Makefile`, `measure.sh` (0 bytes), `report.md`, `tlscheck.c`, `ExampleShape`.
 
 ## Prompts & Goals
@@ -1004,6 +1004,63 @@
        ```
      - Updated `sessions/session-2.md`.
 
+13. **Fill Task 5 Question 6 Table in `report.md` (22:51)**:
+   > can you fill out the table in question 6
+   - **Files Changed**:
+     - Modified `report.md` (`+5/-1` vs `HEAD` `dda2add`, lines 222–226):
+       ```diff
+       --- a/report.md
+       +++ b/report.md
+       @@ -219,7 +219,11 @@
+        
+        6. **Near is not fast.** Compare the handshake times to the CDN and to Utah from each vantage point. Did `example.com` resolve to the same address everywhere, and which AS announces it? Use section 5.4 to explain how one address can be close to all three vantage points at once.
+        
+       -CDN Handshake Time: ,Utah Handshake Time: ,
+       +| Vantage | CDN Handshake Time (`example.com`) | Utah Handshake Time (`mirrors.xmission.com`) | `example.com` Resolved IPs (5 trials) | `example.com` AS (`who owns 104.20.23.154`) |
+       +| --- | --- | --- | --- | --- |
+       +| Laptop | `min 27.972 ms` / `med 34.664 ms` | `min 42.452 ms` / `med 50.895 ms` | `104.20.23.154` (trial 1), `172.66.147.243` (trials 2-5) | `AS13335` (`CLOUDFLARENET - Cloudflare, Inc.`, `104.20.16.0/20`) |
+       +| Codespaces | `min 10.520 ms` / `med 10.857 ms` | `min 35.428 ms` / `med 35.677 ms` | `104.20.23.154` (trials 1-4), `172.66.147.243` (trial 5) | `AS13335` (`CLOUDFLARENET - Cloudflare, Inc.`, `104.20.16.0/20`) |
+       +| Onyx | `min 36.002 ms` / `med 38.784 ms` | `min 46.830 ms` / `med 57.934 ms` | `172.66.147.243` (trials 1, 5), `104.20.23.154` (trials 2-4) | `AS13335` (`CLOUDFLARENET - Cloudflare, Inc.`, `104.20.16.0/20`) |
+        
+        ### Chapters 6 and 7 - The link layer and wireless
+       ```
+     - Updated `sessions/session-2.md`.
+
+14. **Fill Task 5 Question 13 Table in `report.md` (23:23)**:
+   > can you fill out the table in question 13
+   - **Files Changed**:
+     - Modified `report.md` (`+18/-2` vs pre-Prompt-14 working copy, lines 322–339):
+       ```diff
+       --- a/report.md
+       +++ b/report.md
+       @@ -319,8 +319,24 @@
+        
+        13. **Who vouches for whom.** Draw the chain `www.boisestate.edu` sent to each vantage point, and the chain one of the mirrors sent. Where does each chain end, and where did that last certificate come from on each machine? Was your prediction about the three vantage points right? How many days is each leaf certificate valid in total, and why would a CA issue certificates that short on purpose? (section 8.3)
+        
+       -| Chain Hop | Laptop | Onyx | Codespace | 
+       +**`www.boisestate.edu`**:
+       +
+       +| Chain Hop | Laptop | Onyx | Codespace |
+        | :-------: | :----: | :--: | :-------: |
+       +| `[0]` (Leaf) | Subject: `CN = boise-state.implem-fe4.ps-pantheon.com`; Issuer: `C = US, O = Let's Encrypt, CN = YR1` | Subject: `CN = boise-state.implem-fe4.ps-pantheon.com`; Issuer: `C = US, O = Let's Encrypt, CN = YR1` | Subject: `CN = boise-state.implem-fe4.ps-pantheon.com`; Issuer: `C = US, O = Let's Encrypt, CN = YR1` |
+       +| `[1]` | Subject: `C = US, O = Let's Encrypt, CN = YR1`; Issuer: `C = US, O = ISRG, CN = Root YR` | Subject: `C = US, O = Let's Encrypt, CN = YR1`; Issuer: `C = US, O = ISRG, CN = Root YR` | Subject: `C = US, O = Let's Encrypt, CN = YR1`; Issuer: `C = US, O = ISRG, CN = Root YR` |
+       +| `[2]` | Subject: `C = US, O = ISRG, CN = Root YR`; Issuer: `C = US, O = Internet Security Research Group, CN = ISRG Root X1` | Subject: `C = US, O = ISRG, CN = Root YR`; Issuer: `C = US, O = Internet Security Research Group, CN = ISRG Root X1` | Subject: `C = US, O = ISRG, CN = Root YR`; Issuer: `C = US, O = Internet Security Research Group, CN = ISRG Root X1` |
+       +| Chain End (Trusted Root) | `cert[2]` signed by `C = US, O = Internet Security Research Group, CN = ISRG Root X1` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) | `cert[2]` signed by `C = US, O = Internet Security Research Group, CN = ISRG Root X1` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) | `cert[2]` signed by `C = US, O = Internet Security Research Group, CN = ISRG Root X1` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) |
+       +| Leaf Validity | `90.0 days total` (`35.2 days left`) | `90.0 days total` (`35.2 days left`) | `90.0 days total` (`35.2 days left`) |
+       +
+       +**`mirrors.xmission.com` (Utah mirror)**:
+       +
+       +| Chain Hop | Laptop | Onyx | Codespace |
+       +| :-------: | :----: | :--: | :-------: |
+       +| `[0]` (Leaf) | Subject: `C = US, ST = Utah, L = Salt Lake City, O = XMission, CN = *.xmission.com`; Issuer: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` | Subject: `C = US, ST = Utah, L = Salt Lake City, O = XMission, CN = *.xmission.com`; Issuer: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` | Subject: `C = US, ST = Utah, L = Salt Lake City, O = XMission, CN = *.xmission.com`; Issuer: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` |
+       +| `[1]` | Subject: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1`; Issuer: `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` | Subject: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1`; Issuer: `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` | Subject: `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1`; Issuer: `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` |
+       +| Chain End (Trusted Root) | `cert[1]` signed by `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) | `cert[0]` signed by `C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1` (matched directly in Onyx's local system CA store via `SSL_CTX_set_default_verify_paths`) | `cert[1]` signed by `C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Global Root G2` (local system CA store via OpenSSL `SSL_CTX_set_default_verify_paths`) |
+       +| Leaf Validity | `199.0 days total` (`83.9 days left`) | `199.0 days total` (`83.9 days left`) | `199.0 days total` (`83.9 days left`) |
+        
+        14. **Five ways to fail.** For each `badssl.com` host, give the exit status, which of your four checks failed, and which property from section 8.1 each failed check protects. Did OpenSSL's verdict agree with yours every time? One of the five passed every check. Which one, and what would tlscheck have to do to catch it? Your four checks are not everything a browser checks. Name one more check a browser makes on the chain, and say what an attacker could do if nobody made it. Finally, for `untrusted-root.badssl.com` your links check passed, so every signature in that chain checks out. Why is a chain that holds together perfectly still worth nothing without the root check? (sections 8.1 and 8.3)
+       ```
+     - Updated `sessions/session-2.md`.
+
 ## Key Decisions & Reasoning
 
 - **Sequential Session Numbering**: Checked `sessions/` and found `session-1.md` (`max = 1`), so initialized `sessions/session-2.md` without modifying `sessions/session-1.md`, and preserved unstaged changes in `report.md`.
@@ -1018,6 +1075,8 @@
   - Q5: Rounded all 9 minimum connect times to the nearest millisecond (`L-U: 40`, `L-G: 186`, `L-J: 160`, `O-U: 42`, `O-G: 146`, `O-J: 132`, `C-U: 31`, `C-G: 149`, `C-J: 106`), ran Dijkstra from `L` in Section 5.2.1 table format (`LU`, `LUC`, `LUCO`, `LUCOJ`, `LUCOJG`), and computed 1 round of Bellman-Ford at `J` (`D_J(U)=137` via `C`, `D_J(G)=255` via `C`).
   - Q7: Populated default gateway IPs and MAC addresses from `ip route` and `ip neigh` across all three measurement files.
   - Q11: Filled all 3 existing templates (`Laptop`, `Codespaces`, `Onyx`) with `min` and `med` handshake times (1-trial value for `badssl.com`), minimum connect times (`MCT`), `HT / MCT` ratios, and negotiated KEX groups (`X25519` / `x25519`, `prime256v1` / `secp256r1`). (Note: on Codespaces, `untrusted-root.badssl.com` initially dropped with `exit_status=1` and succeeded on retry with `retry_exit_status=2`, whose measurement values are shown.)
+- **Task 5 Question 6 Table (`report.md`)**: Replaced placeholder line 222 (`CDN Handshake Time: ,Utah Handshake Time: ,`) with a 3-vantage markdown table (`Laptop`, `Codespaces`, `Onyx`) reporting `min / med` TLS handshake times for `example.com` (CDN) and `mirrors.xmission.com` (Utah), the per-trial resolved IPv4 addresses across all 5 `tlscheck` trials (`104.20.23.154` and `172.66.147.243`), and RIPEstat ownership from `who owns 104.20.23.154` (`AS13335`, `CLOUDFLARENET - Cloudflare, Inc.`, `104.20.16.0/20`) across `measurements-laptop.txt`, `measurements-codespace.txt`, and `measurements-onyx.txt`, leaving the Section 5.4 anycast prose explanation for the user.
+- **Task 5 Question 13 Tables (`report.md`)**: Preserved and populated the user's `| Chain Hop | Laptop | Onyx | Codespace |` table template for `www.boisestate.edu` (all 3 certificate hops, trusted root `ISRG Root X1` from each machine's local system CA store loaded via `SSL_CTX_set_default_verify_paths`, and `90.0 days total` / `35.2 days left` leaf validity across all 3 vantages) and added a matching comparison table right below it for the Utah mirror `mirrors.xmission.com` (`2` certificate hops, `199.0 days total` / `83.9 days left` validity, and the notable trust-store difference where Laptop and Codespace terminate at `cert[1]` -> `DigiCert Global Root G2` while Onyx terminates at `cert[0]` -> `DigiCert Global G2 TLS RSA SHA256 2020 CA1`). Left the prediction comparison and Section 8.3 short-lifetime reasoning prose for the user.
 
 ## Changes Made
 
@@ -1031,16 +1090,18 @@
   - **Entrypoint (lines 366–388)**: Strict single-argument validation (`laptop|onyx|codespace`), `make` build check, and `tee` capture to `measurements-<vantage>.txt`.
 - **[`sessions/session-2.md`](./session-2.md)** (created & updated in working tree):
   - Captures Session 2 prompts, line-by-line unified diff of `measure.sh`, decisions, verification runs, and open items.
-- **[`report.md`](../report.md)** (`+12/-12` in Prompt 10, `+6/-0` in Prompt 11, `+75/-45` in Prompt 12, `+165/-60` total vs `HEAD` `e51e0a1` including user's edits; 440 lines total):
+- **[`report.md`](../report.md)** (`+12/-12` in Prompt 10, `+6/-0` in Prompt 11, `+75/-45` in Prompt 12 prior to commits `9ecc48c`/`dda2add`, `+5/-1` in Prompt 13, `+18/-2` in Prompt 14, `+44/-1` total vs `HEAD` `dda2add` including user's Q11–Q13 edits; 498 lines total):
   - `## Task 5 - Analyze` -> Question 2 (`Counting round trips`, lines 83–119): Populated `minimum connect`, `Times`, and `RTT` rows across all four tables (`Laptop` `curl` Japan/Utah and `TLS Check` Japan/Utah) from `measurements-laptop.txt`.
   - `## Task 5 - Analyze` -> Question 3 (`Who owns your addresses`, lines 125–129): Added and populated the vantage summary table (`Vantage`, `Interface Address & Prefix`, `Public Address`, `AS Number`, `AS Name`, `Announced Prefix`) from all three `measurements-*.txt` files.
-  - `## Task 5 - Analyze` -> Question 5 (`Link state and distance vector by hand`, lines 178–206): Added Link Costs, Dijkstra from `L` (Section 5.2.1), and 1-round Bellman-Ford DV at `J` tables.
-  - `## Task 5 - Analyze` -> Question 7 (`Which addresses change`, lines 214–218): Filled default gateway IP and MAC addresses for Laptop, Codespace, and Onyx.
-  - `## Task 5 - Analyze` -> Question 11 (`The handshake`, lines 230–280): Filled `Laptop`, `Codespaces`, and `Onyx` handshake ratio and KEX group tables.
+  - `## Task 5 - Analyze` -> Question 5 (`Link state and distance vector by hand`, lines 178–206 before commit `dda2add`; now lines 184–219): Added Link Costs, Dijkstra from `L` (Section 5.2.1), and 1-round Bellman-Ford DV at `J` tables.
+  - `## Task 5 - Analyze` -> Question 6 (`Near is not fast`, lines 222–226): Replaced `CDN Handshake Time: ,Utah Handshake Time: ,` placeholder with the 3-vantage CDN/Utah handshake comparison table including per-trial resolved IPs and `who owns 104.20.23.154` AS ownership.
+  - `## Task 5 - Analyze` -> Question 7 (`Which addresses change`, lines 230–237 currently): Filled default gateway IP and MAC addresses for Laptop, Codespace, and Onyx.
+  - `## Task 5 - Analyze` -> Question 11 (`The handshake`, lines 246–308 currently): Filled `Laptop`, `Codespaces`, and `Onyx` handshake ratio and KEX group tables.
+  - `## Task 5 - Analyze` -> Question 13 (`Who vouches for whom`, lines 322–339 currently): Populated the `| Chain Hop | Laptop | Onyx | Codespace |` table for `www.boisestate.edu` and added a matching comparison table for `mirrors.xmission.com` across all three measurement files.
 
 ### Line-by-Line Changes
 
-- Full unified diff blocks for `measure.sh` (`b4f2d78`, `dcb585f`, `50470a2`, `e51e0a1`) and `report.md` (`+12/-12` in Prompt 10, `+6/-0` in Prompt 11, `+75/-45` in Prompt 12) are embedded under Prompts 6–12 above.
+- Full unified diff blocks for `measure.sh` (`b4f2d78`, `dcb585f`, `50470a2`, `e51e0a1`) and `report.md` (`+12/-12` in Prompt 10, `+6/-0` in Prompt 11, `+75/-45` in Prompt 12, `+5/-1` in Prompt 13, `+18/-2` in Prompt 14) are embedded under Prompts 6–14 above.
 
 ### Chronological Edit History
 
@@ -1064,6 +1125,10 @@
    - Added and populated the vantage address/AS summary table under Question 3 (`report.md` lines 125–129, `+6/-0`) using `measurements-laptop.txt`, `measurements-codespace.txt`, and `measurements-onyx.txt`, and updated `sessions/session-2.md`.
 10. **22:28 (`report.md` Task 5 Questions 5, 7, and 11 tables)**:
    - Added Q5 link-cost, Dijkstra, and Bellman-Ford tables, filled Q7 default gateway IP/MAC template, and filled all three Q11 handshake/KEX tables (`report.md`, `+75/-45`), and updated `sessions/session-2.md`.
+11. **22:53 (`report.md` Task 5 Question 6 table)**:
+   - Replaced Question 6 placeholder line with the 3-vantage CDN/Utah handshake, resolved IP, and AS table (`report.md` lines 222–226, `+5/-1` vs `HEAD` `dda2add`), and updated `sessions/session-2.md`.
+12. **23:24 (`report.md` Task 5 Question 13 tables)**:
+   - Populated `| Chain Hop | Laptop | Onyx | Codespace |` for `www.boisestate.edu` and added a matching `mirrors.xmission.com` table (`report.md` lines 322–339, `+18/-2` vs pre-Prompt-14 working copy), and updated `sessions/session-2.md`.
 
 ## Commands & Verification
 
@@ -1096,6 +1161,10 @@
   - Verified all interface prefixes, public IPs, AS numbers, AS names, and announced prefixes directly from `measurements-laptop.txt` (lines 16, 85, 89, 91), `measurements-codespace.txt` (lines 13, 29, 33, 35), and `measurements-onyx.txt` (lines 14, 23, 27, 29), and verified all 6 diff blocks in `sessions/session-2.md` with `patch -u`.
 - **Task 5 Questions 5, 7, and 11 Verification (`22:28`)**:
   - Computed Dijkstra steps, Bellman-Ford updates, gateway IPs/MACs, and all 36 `HT / MCT` rows programmatically from `measurements-laptop.txt`, `measurements-codespace.txt`, and `measurements-onyx.txt`, and verified the Prompt 12 unified diff block round-trips cleanly against `report.md` with `patch -u`.
+- **Task 5 Question 6 Verification (`22:53`)**:
+  - Extracted `example.com` and `mirrors.xmission.com` `tlscheck` handshake min/med values, per-trial `example.com` IPs, and RIPEstat `who owns 104.20.23.154` JSON across all three measurement files, and verified the Prompt 13 unified diff block in `sessions/session-2.md` against `HEAD` (`dda2add`) and `report.md` via `patch -u` round-trip check.
+- **Task 5 Question 13 Verification (`23:24`)**:
+  - Extracted full `www.boisestate.edu` and mirror certificate chains (`Subject`, `Issuer`), `root:` check results, and `Validity:` across `measurements-laptop.txt`, `measurements-onyx.txt`, and `measurements-codespace.txt`, verified trust-store path loading in `tlscheck.c` (`SSL_CTX_set_default_verify_paths` / `X509_STORE_CTX_get1_issuer`), and verified the Prompt 14 unified diff block in `sessions/session-2.md` round-trips cleanly against the pre-Prompt-14 snapshot and `report.md` via `patch -u`.
 
 ## Open Items / Next Steps
 
